@@ -6,6 +6,7 @@
 | Started | 31 December 2026 |
 | Deadline | One night per milestone; M2 next |
 | Stack | three.js, Vite, plain ES modules |
+| State | M1 shipped. M2 (the night) next. |
 
 ## The goal
 
@@ -24,6 +25,15 @@ everything the player does.
 - Stack: three.js on Vite, no framework, no new dependency without a decision.
 - Budget: 60 fps at 1080p on a laptop with integrated graphics, under 1.5 MB gzipped.
 - Hosting: GitHub Pages, deployed by the workflow on every push to main.
+
+## Where it stands
+
+| Milestone | What it is | State |
+|---|---|---|
+| M1 | The printer task, the interact system, the email panel, the caught screen | Shipped. 24 tests passing. |
+| M2 | The night: floors 2 to 5, the lift, keycards, the Manager's patrol | Next |
+
+The milestone table, with the check for each, is in [org.md](org.md).
 
 ## The cut list, in order
 

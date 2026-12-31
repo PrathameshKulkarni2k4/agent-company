@@ -19,7 +19,7 @@ instructions every time.
 ## How a project starts
 
 1. **Charter.** The owner writes `projects/<name>/charter.md`: goal, non-goals, deadline, constraints, the cut list.
-2. **Org.** The CEO reads the charter and writes `projects/<name>/org.md`: which roles are active, what each delivers, in what order.
+2. **Org.** The CEO reads the charter and writes `projects/<name>/org.md`: which roles are active, what each delivers, in what order, and the milestones with the check for each.
 3. **Plan.** The Producer turns the first milestone into numbered steps with an owner and a check each.
 4. **Brief.** Each worker is briefed with its role file plus the slice of the design that covers its work.
 5. **Delivery.** The worker returns its files and a report. The Tech Lead reviews the diff and runs the tests and the build.
@@ -52,5 +52,6 @@ audio, quality and writing.
 - [docs/brief-template.md](docs/brief-template.md) — how a worker is briefed.
 - [docs/report-template.md](docs/report-template.md) — how a worker reports.
 - [docs/project-kickoff.md](docs/project-kickoff.md) — the six steps above, in detail.
-- [docs/hiring.md](docs/hiring.md) — how to add a role or a department.
+- [docs/runbook.md](docs/runbook.md) — the day-to-day loop: start a session, hand out work, review a delivery, write the report, stop.
+- [docs/hiring.md](docs/hiring.md) — how to add a role or a department, and the signals that say which role to add.
 - [projects/_template/charter.md](projects/_template/charter.md) and [projects/_template/org.md](projects/_template/org.md).
