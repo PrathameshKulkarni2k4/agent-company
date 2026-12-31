@@ -38,7 +38,7 @@ The protocol in full: [docs/project-kickoff.md](docs/project-kickoff.md).
 
 ## The departments
 
-See [ORG.md](ORG.md). Twenty roles across seven departments: leadership, design, engineering, art,
+See [ORG.md](ORG.md). Twenty-two roles across seven departments: leadership, design, engineering, art,
 audio, quality and writing.
 
 ## Projects

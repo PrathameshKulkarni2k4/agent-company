@@ -22,13 +22,14 @@ Generated from the role files by `tools/org.py`. Do not edit by hand: run
 | Game Designer | [`agents/design/game-designer/SKILL.md`](agents/design/game-designer/SKILL.md) | The core loop and its states. |
 | Narrative Designer | [`agents/design/narrative-designer/SKILL.md`](agents/design/narrative-designer/SKILL.md) | The story and the order it is revealed in. |
 | Level Designer | [`agents/design/level-designer/SKILL.md`](agents/design/level-designer/SKILL.md) | The layout files: the string map and the waypoint list. |
+| Researcher | [`agents/design/researcher/SKILL.md`](agents/design/researcher/SKILL.md) | The reference list: the games, films and places worth studying, and what to take from each. |
 
 ## Engineering
 
 | Role | File | What it owns |
 |---|---|---|
 | Gameplay Engineer | [`agents/engineering/gameplay-engineer/SKILL.md`](agents/engineering/gameplay-engineer/SKILL.md) | The gameplay modules and their unit tests. |
-| Engine Programmer | [`agents/engineering/engine-programmer/SKILL.md`](agents/engineering/engine-programmer/SKILL.md) | The renderer settings and the post-processing chain. |
+| Engine Programmer | [`agents/engineering/engine-programmer/SKILL.md`](agents/engineering/engine-programmer/SKILL.md) | The renderer settings and the order of the post-processing chain. |
 | UI Engineer | [`agents/engineering/ui-engineer/SKILL.md`](agents/engineering/ui-engineer/SKILL.md) | The HUD and every screen: title, pause, end, panel. |
 | Tools Engineer | [`agents/engineering/tools-engineer/SKILL.md`](agents/engineering/tools-engineer/SKILL.md) | The build and asset scripts. |
 | DevOps Engineer | [`agents/engineering/devops-engineer/SKILL.md`](agents/engineering/devops-engineer/SKILL.md) | The CI workflow: tests, build, deploy. |
@@ -54,6 +55,7 @@ Generated from the role files by `tools/org.py`. Do not edit by hand: run
 |---|---|---|
 | QA Engineer | [`agents/quality/qa-engineer/SKILL.md`](agents/quality/qa-engineer/SKILL.md) | The test suite and the regression list. |
 | Playtest Lead | [`agents/quality/playtest-lead/SKILL.md`](agents/quality/playtest-lead/SKILL.md) | The playtest script and the scorecard. |
+| Accessibility Reviewer | [`agents/quality/accessibility-reviewer/SKILL.md`](agents/quality/accessibility-reviewer/SKILL.md) | The accessibility audit of the built game. |
 
 ## Writing
 
