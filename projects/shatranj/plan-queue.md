@@ -1,0 +1,68 @@
+# Shatranj — plan queue (the end-to-end loop)
+
+This file drives the work, the same way `overtime/docs/plan-queue.md` drives that repo.
+A run reads it, takes the **first unchecked item**, does it, ticks the box, commits and pushes.
+
+## The loop runs on completion
+
+The queue is chained, not ticked on a clock: **when an agent's result arrives, the same turn
+verifies it, merges it, ticks the box and starts the next item immediately**. A scheduled run
+is only a watchdog: it restarts the chain from the first unchecked item if a result never
+arrived or a run was cut short.
+
+## How an item is done
+
+1. The repo is `PrathameshKulkarni2k4/shatranj`, branch `main`. Every item lands on `main`
+   (the Pages deploy runs on push: `.github/workflows/deploy.yml` runs `npm ci`, `npm test`,
+   `npm run build`, then deploys `dist`).
+2. Local check before pushing: `npm install`, `npm test`, `npm run build`. (Use npm 11 — npm 10
+   crashes resolving the vitest 5 peer tree; the workflow installs npm 11 for the same reason.)
+3. Verify the result: the build passes, the suite passes, and the change can be seen — a
+   measured number or a screenshot, never "it looks fine".
+4. Tick the box here, commit, push, report one line: what was done, what is next.
+
+## The rules every item keeps
+
+- Everything runs in the visitor's browser: no server, no account, no database, no analytics.
+- Licence GPL-3.0-or-later. Every new dependency must be GPL-compatible and named in the README.
+- One string table for all UI text (`src/i18n/en.ts` from A10); no hardcoded text in a component.
+- No new dependency without a reason written in the item.
+- Numbers that a test depends on live in one module (`src/lib/constants.ts`), not inline.
+- Never leave the site broken on main: the deploy runs on every push.
+
+---
+
+## The queue
+
+- [x] **A1 Repo and first deploy** — DONE: public repo under GPL-3.0, Vite + React + TS app
+      shell (`src/App.tsx`, `src/lib/app.ts`, `src/styles.css`), vitest smoke test
+      (`tests/app.test.ts`), CI and Pages workflows, live at
+      https://prathameshkulkarni2k4.github.io/shatranj/. CI: tests 2/2, build 218.92 kB
+      (68.61 kB gzip).
+- [ ] **A2 Board and move list** — chessground board driven by chess.js; paste a PGN and step
+      through it with the arrow keys; a 50-move game loads with no error.
+- [ ] **A3 Position tools** — FEN box, flip board, copy FEN or PGN; a broken FEN shows a plain
+      message, never a crash.
+- [ ] **A4 Engine in a worker** — Stockfish 19 lite-single boots in a Web Worker, answers
+      `uci`, `position`, `go`; the page stays responsive and the boot time is measured.
+- [ ] **A5 Live analysis** — eval bar, best-move arrow, three lines; updates within a second
+      of the move you click.
+- [ ] **A6 The scoring model** — centipawns to win%, accuracy % per side, every move labelled
+      best, good, inaccuracy, mistake or blunder.
+- [ ] **A7 The review screen** — both accuracy scores, per-move badges, a critical-moments
+      list, click any move to jump to it.
+- [ ] **A8 Progress and cancel** — progress bar over the game; a 60-move review finishes under
+      2 minutes on a mid laptop; cancel stops the engine at once.
+- [ ] **A9 Share link and export** — position kept in the URL hash so a link reopens the same
+      review; PGN download with eval comments.
+- [ ] **A10 i18n scaffold** — every UI string in one table, English only for now, no hardcoded
+      text left in a component.
+- [ ] **A11 Mobile, keyboard, accessibility** — touch drag works, full keyboard navigation,
+      Lighthouse 90+, no overflow at 375 px.
+- [ ] **A12 QA gate and v1 tag** — three browsers, suite green, one real game reviewed end to
+      end, then tag v1.0.0.
+
+## After v1
+
+Playing against the engine · accounts and saved games (Supabase) · puzzles from lichess's CC0
+database · online play.
