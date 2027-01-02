@@ -90,8 +90,8 @@ the lock. When two agents push at once the second does `git pull --rebase` and p
 - [x] **A10 i18n scaffold** — done: 194 tests, build 315.89 kB (101.23 kB gzip), 73 keys, HTML identical
       `src/i18n/en.ts` (73 keys), `src/i18n/index.ts` (t, setLanguage, getLanguage, tableKeys), every literal in App.tsx, the six components and the lib modules that produce text now goes through t(); rendered HTML diffed identical to the previous commit. `tests/i18n.test.ts` (15 tests, incl. no key unused, no English text node left in a .tsx). 194 tests, build 315.89 kB (101.23 kB gzip). index.html title and meta description stay static English.
 
-- [ ] **A11 Mobile, keyboard, accessibility** — check: manual: touch drag, keyboard only, Lighthouse 90+, no overflow at 375 px · files: src/styles.css, src/components/Board.tsx, src/App.tsx
-      touch drag works, full keyboard navigation, Lighthouse 90+, no overflow at 375 px.
+- [x] **A11 Mobile, keyboard, accessibility** — done: 211 tests, build 318.36 kB (101.82 kB gzip), Lighthouse accessibility 100 / performance 94, axe 0 violations, scrollWidth 375 in every state · commit: 732c67e
+      `src/lib/keyboard.ts` (stepForEvent, isTypingTarget — arrow keys no longer move the board while typing in the PGN/FEN box), `src/lib/a11y.ts` (boardLabel), First/Previous/Next/Last stepper buttons, skip link, landmarks and h2 headings, aria-live engine status, 44 px tap targets, focus-visible ring, chessground coordinates pulled inside the board.
 
 - [ ] **A12 QA gate and v1 tag** — check: `npm test && npm run build` · files: tests/, .github/workflows/deploy.yml
       three browsers, suite green, one real game reviewed end to end, then tag v1.0.0.
