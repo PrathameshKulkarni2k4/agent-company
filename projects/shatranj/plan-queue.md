@@ -138,14 +138,14 @@ the lock. When two agents push at once the second does `git pull --rebase` and p
       Both accuracies as big numbers with a small bar, chips for the label counts (best 22, good 7, inaccuracy 2, mistake 1, blunder 1), the critical moments with the eval and the move, and the depth line.
 - [x] **A33 The eval bar and the engine, made legible** — check: `npm test && npm run build` · files: src/components/EvalBar.tsx, src/components/EngineStatus.tsx, src/i18n/en.ts · done: tests 409/409, build 325.70 kB; wider eval bar, one engine line, quiet analysing indicator · commit: bff7ee1
       A wider bar with the number beside it (M3 for mate), the engine line cut to one honest sentence, and "analysing…" as a quiet indicator instead of text noise.
-- [~] **A34 A move list that is easy to read** — check: `npm test && npm run build` · files: src/components/MoveList.tsx, src/styles.css · claimed: chain 2027-01-02T18:39Z · branch: item/a34
+- [x] **A34 A move list that is easy to read** — check: `npm test && npm run build` · files: src/components/MoveList.tsx, src/styles.css · done: tests 482/482; one row per move pair, label colours, current move scrolled into view · commit: c858a0e
       One row per move pair (1. e4 e5), a coloured dot or symbol per label, the current move highlighted and scrolled into view, click and keyboard both work.
 - [ ] **A35 Mobile: the board first** — check: `npm test && npm run build` · files: src/App.tsx, src/styles.css
       Under 720 px the board fills the width with the stepper under it, the panel below, and a sticky Review game button; no horizontal scroll.
-- [~] **A36 The finishing words** — check: `npm test && npm run build` · files: src/i18n/en.ts, index.html, README.md · claimed: chain 2027-01-02T18:39Z · branch: item/a36
+- [x] **A36 The finishing words** — check: `npm test && npm run build` · files: src/i18n/en.ts, index.html, README.md · done: tests 482/482, build 338.44 kB; microcopy pass, favicon, footer with licence and credits · commit: c8f6a9e
       A microcopy pass over every string, the page title and description, a favicon, and a footer with the licence and the source link.
 
-- [~] **A37 Depth 12 is too shallow for tactics** — check: `npm test && npm run build` · files: src/lib/engine.ts, src/lib/gameReview.ts, tests/gameReview.test.ts · claimed: chain 2027-01-02T18:17Z · branch: item/a37
+- [x] **A37 Depth 12 is too shallow for tactics** — check: `npm test && npm run build` · files: src/lib/engine.ts, src/lib/gameReview.ts, tests/gameReview.test.ts · done: tests 482/482; depth 13 base, adaptive depth 22 for a move in doubt; 0 of 11 lichess positions disagree (9 agree, 2 tie) · commit: 7ff0168
       A24's lichess cross-check found two moves labelled wrong at the review's depth 12: Opera Game 15.Bxd7+ called a mistake (at depth 22 it is best, drop ~0) and Kasparov-Topalov 34.Qa1+ called a blunder (at depth 22 White is +3.66, best). Raise the review depth (or extend the search when the best move and the played move differ sharply) and re-measure against the same 11 lichess positions: the sign must agree on all of them, or say what still does not.
 
 - [x] **A38 Style the review card with the new tokens** — check: `npm test && npm run build` · files: src/components/ReviewPanel.css, src/components/ReviewPanel.tsx · done: tests 436/436, build 327.40 kB; review card bars, chips and eval line styled from the A29 tokens, 0 contrast failures · commit: 784b8d6
@@ -156,6 +156,9 @@ the lock. When two agents push at once the second does `git pull --rebase` and p
 
 - [x] **A40 A shorter share link** — check: `npm test && npm run build` · files: src/lib/share.ts, tests/share.test.ts · done: tests 465/465, build 335.31 kB (107.34 kB gzip); Opera Game link 288 -> 42 chars, 100-move game 170 · commit: af9a572
       The hash carries the whole PGN, base64url'd: a 100-move game is about 800 characters. Encode the moves compactly instead (an index into the legal-move list per half-move, headers optional) and keep the current #pgn= links decodable. Target: a 100-move game under 250 characters.
+
+- [ ] **A41 Wire A37's deep extension into the app** — check: `npm test && npm run build` · files: src/App.tsx, tests/app.test.ts
+      A37 raised the base depth to 13 (live), but its adaptive half is inert: reviewParsedGame only re-searches a move in doubt to depth 22 when options.evaluateDeep is passed, and App.tsx does not pass it. Add evaluateDeep: (fen) => engine.analyseForReview(fen, reviewSearchAt(REVIEW_EXTENSION.depth)) (see A37's report) and confirm on a game with a mistake that the move gets the deeper score.
 
 ## After v1
 
