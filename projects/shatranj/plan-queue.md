@@ -138,11 +138,11 @@ the lock. When two agents push at once the second does `git pull --rebase` and p
       Both accuracies as big numbers with a small bar, chips for the label counts (best 22, good 7, inaccuracy 2, mistake 1, blunder 1), the critical moments with the eval and the move, and the depth line.
 - [x] **A33 The eval bar and the engine, made legible** — check: `npm test && npm run build` · files: src/components/EvalBar.tsx, src/components/EngineStatus.tsx, src/i18n/en.ts · done: tests 409/409, build 325.70 kB; wider eval bar, one engine line, quiet analysing indicator · commit: bff7ee1
       A wider bar with the number beside it (M3 for mate), the engine line cut to one honest sentence, and "analysing…" as a quiet indicator instead of text noise.
-- [ ] **A34 A move list that is easy to read** — check: `npm test && npm run build` · files: src/components/MoveList.tsx, src/styles.css
+- [~] **A34 A move list that is easy to read** — check: `npm test && npm run build` · files: src/components/MoveList.tsx, src/styles.css · claimed: chain 2027-01-02T18:39Z · branch: item/a34
       One row per move pair (1. e4 e5), a coloured dot or symbol per label, the current move highlighted and scrolled into view, click and keyboard both work.
 - [ ] **A35 Mobile: the board first** — check: `npm test && npm run build` · files: src/App.tsx, src/styles.css
       Under 720 px the board fills the width with the stepper under it, the panel below, and a sticky Review game button; no horizontal scroll.
-- [ ] **A36 The finishing words** — check: `npm test && npm run build` · files: src/i18n/en.ts, index.html, README.md
+- [~] **A36 The finishing words** — check: `npm test && npm run build` · files: src/i18n/en.ts, index.html, README.md · claimed: chain 2027-01-02T18:39Z · branch: item/a36
       A microcopy pass over every string, the page title and description, a favicon, and a footer with the licence and the source link.
 
 - [~] **A37 Depth 12 is too shallow for tactics** — check: `npm test && npm run build` · files: src/lib/engine.ts, src/lib/gameReview.ts, tests/gameReview.test.ts · claimed: chain 2027-01-02T18:17Z · branch: item/a37
@@ -151,7 +151,7 @@ the lock. When two agents push at once the second does `git pull --rebase` and p
 - [x] **A38 Style the review card with the new tokens** — check: `npm test && npm run build` · files: src/components/ReviewPanel.css, src/components/ReviewPanel.tsx · done: tests 436/436, build 327.40 kB; review card bars, chips and eval line styled from the A29 tokens, 0 contrast failures · commit: 784b8d6
       A32 added .accBar, .accBarFill, .chips, .chip, .chipName, .chipCount, .critMeta and .critEval to the review panel but the CSS for them never landed, so the accuracy bars render at zero height and the chips fall back to plain text. Style them from the token block in src/styles.css (A29), in the same component CSS file.
 
-- [ ] **A39 Wire A27's alternatives search into the app** — check: `npm test && npm run build` · files: src/App.tsx, tests/app.test.ts
+- [~] **A39 Wire A27's alternatives search into the app** — check: `npm test && npm run build` · files: src/App.tsx, tests/app.test.ts · claimed: chain 2027-01-02T18:39Z · branch: item/a39
       A27's alternatives search is inert: it only runs when reviewParsedGame is given an AlternativesEvaluator, and the production caller in App.tsx does not pass one. Add the fifth argument { evaluateAlternatives: (fen, multipv) => engine.analyseAlternativesForReview(fen, multipv).then((r) => r.lines) } and confirm on a game with a blunder that the label changes.
 
 - [x] **A40 A shorter share link** — check: `npm test && npm run build` · files: src/lib/share.ts, tests/share.test.ts · done: tests 465/465, build 335.31 kB (107.34 kB gzip); Opera Game link 288 -> 42 chars, 100-move game 170 · commit: af9a572
