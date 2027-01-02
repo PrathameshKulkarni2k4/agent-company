@@ -183,7 +183,7 @@ the lock. When two agents push at once the second does `git pull --rebase` and p
 
 - [x] **A50 The depth line says "depth 0 of 13" on a game that ends in mate** — check: `npm test && npm run build` · files: src/lib/gameReview.ts, src/components/ReviewPanel.tsx, tests/gameReview.test.ts · done: tests 558/558, build 497.04 kB (160.53 kB gzip); depth 0 (a finished position) left out of the reduction — mate games read depth 13 · commit: a29ebf1
       lowestDepthReached counts the checkmated position, whose search reports depth 0, so every game ending in mate shows "Stockfish 19 · depth 0 of 13 — the search stopped early". A mate score at depth 0 is a finished position, not a shallow search: leave it out of the lowest-depth reduction and say what the line shows then.
-- [~] **A51 The review panel is cut off at 1280x800** — check: `npm test && npm run build` · files: src/components/ReviewPanel.tsx, src/components/ReviewPanel.css, src/styles.css · claimed: chain 2027-01-02T19:24Z · branch: item/a51
+- [x] **A51 The review panel is cut off at 1280x800** — check: `npm test && npm run build` · files: src/components/ReviewPanel.tsx, src/components/ReviewPanel.css, src/styles.css · done: tests 558/558, build 497.18 kB (160.55 kB gzip); graph+cards side by side at >=1000px, critical list its own 3-row scroll box at >=721px · commit: 497800f
       At 1280x800 the review panel is about 308 px tall and the critical-moments list scrolls with only its first row visible (seen in docs/screenshots/review.png). Let the panel use the height the Review tab has, or make the critical list the scroll box with a visible first two or three rows.
 
 ## After v1
