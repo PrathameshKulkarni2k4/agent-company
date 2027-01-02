@@ -174,11 +174,11 @@ the lock. When two agents push at once the second does `git pull --rebase` and p
       A short CONTRIBUTING (how to run, test and build; the GPL-3.0-or-later licence; what a good PR looks like) and two templates under .github/ISSUE_TEMPLATE/: bug report and feature request.
 - [~] **A46 Screenshots in the README and a social preview** — check: `npm test && npm run build` · files: README.md, docs/screenshots/ · claimed: chain 2027-01-02T19:06Z · branch: item/a46
       A real screenshot at the top of the README: the board with the eval bar, the best-move arrow and the Review tab's badges. Plus a 1280x640 social preview image under docs/screenshots/social.png — upload it in the repo settings by hand, the API cannot.
-- [~] **A47 Offline: a service worker and a manifest** — check: `npm test && npm run build` · files: vite.config.ts, index.html, public/, package.json · claimed: chain 2027-01-02T19:06Z · branch: item/a47
+- [x] **A47 Offline: a service worker and a manifest** — check: `npm test && npm run build` · files: vite.config.ts, index.html, public/, package.json · done: tests 527/527, build 492.23 kB (159.05 kB gzip); service worker cache shatranj-<hash>, offline reload 0 server requests, engine runs offline · commit: 405ba0c
       The app is 100% client-side, so a service worker caching the shell, the engine wasm and the hashed assets makes it work with no network at all. Cache-bust on each deploy (the hashed names make it easy); add a web manifest so it can be installed.
-- [~] **A48 Opening name and ECO code** — check: `npm test && npm run build` · files: src/lib/opening.ts, tests/opening.test.ts, src/components/OpeningLine.tsx, src/i18n/en.ts · claimed: chain 2027-01-02T19:06Z · branch: item/a48
+- [x] **A48 Opening name and ECO code** — check: `npm test && npm run build` · files: src/lib/opening.ts, tests/opening.test.ts, src/components/OpeningLine.tsx, src/i18n/en.ts · done: tests 527/527, build 492.23 kB; 3865 openings, OpeningLine above the move list, +49 kB gzip · commit: 6ab8d7b
       lichess's chess-openings list (CC0) as the data: the opening name and ECO code for the moves played, shown above the move list and in the review; "out of book" after the last book move.
-- [ ] **A49 The evaluation graph** — check: `npm test && npm run build` · files: src/components/EvalGraph.tsx, src/components/ReviewPanel.tsx, src/styles.css, src/i18n/en.ts
+- [~] **A49 The evaluation graph** — check: `npm test && npm run build` · files: src/components/EvalGraph.tsx, src/components/ReviewPanel.tsx, src/styles.css, src/i18n/en.ts · claimed: chain 2027-01-02T19:16Z · branch: item/a49
       A sparkline of the evaluation over the whole game in the Review tab (the win% per position the review already computes), with the critical moments marked; clicking a point jumps to that move.
 
 ## After v1
