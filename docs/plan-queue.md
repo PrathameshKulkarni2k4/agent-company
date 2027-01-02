@@ -64,8 +64,9 @@ An item is never deleted and never renumbered. An item cut by the charter's cut 
 Two workers must never take the same item. The claim is the lock, and the claim is a commit.
 
 1. Take the first claimable item — open, its `needs:` done, and its `files:` overlapping no claimed
-   item's `files:`: `python3 tools/queue.py <queue> --next`. `--next --all` lists every claimable item,
-   so two or three workers can start in one turn.
+   item's `files:`: `python3 tools/queue.py <queue> --next`. `--next --all` lists the items that can
+   be claimed together right now — no two of them share a file — so two or three workers can start in
+   one turn; claim each one separately, then brief each worker.
 2. Claim it: `python3 tools/queue.py <queue> --claim A7 --worker <name> [--branch fix/a7]`. That sets
    `[~]` and writes `claimed: <name> <time>` and `branch:` (default `item/<id>`).
 3. Commit and push the claim before the first line of work. A claim that is not pushed is not a claim.
@@ -115,6 +116,8 @@ A commit that ticks nothing does not make the chain healthy.
 ## Two workers at once
 
 - The file lists are disjoint: `files:` is the lock, and `tools/queue.py --check` compares them.
+- `--next --all` gives the widest set that can run together: it takes items in queue order and skips
+  any that shares a file with one already in the set. Claim each, then brief one worker per item.
 - One worker per item, one claim per item.
 - The second worker to push runs `git pull --rebase` and pushes again.
 - If the lists overlap after all, release the later claim and re-brief it against the merged result.
@@ -157,7 +160,7 @@ The facts that hold for every project run in Indus Cowork:
 | Command | What it does |
 |---|---|
 | `queue.py <queue> --check` | CI: fails on a broken queue; prints the state of every item |
-| `queue.py <queue> --next [--all]` | the first claimable item, or every claimable item |
+| `queue.py <queue> --next [--all]` | the first claimable item, or the set that can run together |
 | `queue.py <queue> --claim A11 --worker w3 [--branch fix/a11]` | claim it |
 | `queue.py <queue> --renew A11` | bump the claim time of a long job |
 | `queue.py <queue> --run-check A11 [--cwd DIR]` | run the item's check, print its output and the `--done` line |
