@@ -262,6 +262,19 @@ class Queue:
     def claimable_items(self):
         return [item for item in self.items if self.is_claimable(item)]
 
+    def parallel_wave(self):
+        """The items that can be claimed together right now: claimable, and no two share a file."""
+        chosen, held = [], self.claimed_files()
+        for item in self.items:
+            if not self.is_claimable(item):
+                continue
+            files = item["fields"].get("files", "")
+            if shared_files(files, held):
+                continue
+            chosen.append(item)
+            held = held + " , " + files
+        return chosen
+
     def next_item(self):
         for item in self.items:
             if self.is_claimable(item):
@@ -359,7 +372,8 @@ def main():
     parser.add_argument("queue", help="path to plan-queue.md")
     parser.add_argument("--check", action="store_true", help="exit 1 if the queue is broken")
     parser.add_argument("--next", action="store_true", help="print the first item a worker may take")
-    parser.add_argument("--all", action="store_true", help="with --next: every claimable item")
+    parser.add_argument("--all", action="store_true",
+                        help="with --next: the set of items that can be claimed together (no two share a file)")
     parser.add_argument("--claim", metavar="ID", help="claim an open item")
     parser.add_argument("--worker", help="the worker claiming the item")
     parser.add_argument("--branch", help="the branch the work will be on (default: item/<id>)")
@@ -405,7 +419,7 @@ def main():
         return 1 if errors else 0
 
     if args.next:
-        items = queue.claimable_items() if args.all else [queue.next_item()]
+        items = queue.parallel_wave() if args.all else [queue.next_item()]
         items = [i for i in items if i is not None]
         if not items:
             print("no open item can be claimed")
