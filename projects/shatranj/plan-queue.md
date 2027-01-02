@@ -84,8 +84,11 @@ the lock. When two agents push at once the second does `git pull --rebase` and p
       `src/i18n/en.ts` (73 keys), `src/i18n/index.ts` (t, setLanguage, getLanguage, tableKeys), every literal goes through t(); `tests/i18n.test.ts` (no key unused, no English text node left in a .tsx).
 - [x] **A11 Mobile, keyboard, accessibility** — done: tests 211/211, Lighthouse accessibility 100 / performance 94, axe 0 violations, scrollWidth 375 at 375 px · commit: 732c67e
       `src/lib/keyboard.ts` (stepForEvent, isTypingTarget — arrow keys no longer move the board while typing in the PGN/FEN box), `src/lib/a11y.ts` (boardLabel), First/Previous/Next/Last stepper buttons, skip link, landmarks and h2 headings, aria-live engine status, 44 px tap targets, focus-visible ring, chessground coordinates pulled inside the board.
-- [~] **A12 QA gate and v1 tag** — check: `npm test && npm run build` · files: README.md, CHANGELOG.md, package.json, tests/ · claimed: worker 2027-01-02T17:15Z · branch: item/a12
+- [x] **A12 QA gate and v1 tag** — check: `npm test && npm run build` · files: README.md, CHANGELOG.md, package.json, tests/ · done: 211 tests, build 318.36 kB (101.82 kB gzip), Chromium/Firefox/WebKit smoke pass, Opera Game reviewed (88.1% / 83.9%), v1.0.0 tagged · commit: 655d18a
       Smoke-test the built site in Chromium, Firefox and WebKit, review one real game end to end, bump to 1.0.0, write the v1 README and a CHANGELOG, push main, tag v1.0.0.
+
+- [~] **A13 Mate score is a win** — check: `npm test && npm run build` · files: src/lib/review.ts, tests/review.test.ts, src/lib/pgnExport.ts, tests/pgnExport.test.ts · claimed: chain 2027-01-02T17:19Z · branch: item/a13
+      The mating move is scored as a blunder: the engine reports `mate 0` for the checkmated position, and winPercent() only treats a non-zero mate as decisive, so the win% drops to 50% after the move that ends the game. Treat a mate score for the side that just moved as a win (mate 0 included) and give the mating move a decisive eval comment in the exported PGN.
 
 ## After v1
 
