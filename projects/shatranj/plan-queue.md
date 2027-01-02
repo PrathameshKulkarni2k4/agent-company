@@ -98,8 +98,12 @@ the lock. When two agents push at once the second does `git pull --rebase` and p
       jumps), MoveList badges, a Review game button that runs a second Engine over every
       position at depth 12 and destroys it afterwards. 114 tests, build 305.88 kB
       (97.83 kB gzip). Measured: 60-move game reviewed in 3.6 s, 10-move in 1.5 s.
-- [ ] **A8 Progress and cancel** — progress bar over the game; a 60-move review finishes under
-      2 minutes on a mid laptop; cancel stops the engine at once.
+- [x] **A8 Progress and cancel** — DONE: `src/lib/reviewProgress.ts` (reviewRunReducer with a
+      runId token, reviewPercent, reviewProgressText), `<progress>` bar + "reviewing position
+      34 of 121 · 28%" + Cancel button; cancel destroys the review Worker and clears the
+      state. 138 tests, build 308.14 kB (98.39 kB gzip). Measured: the bar advanced through 35
+      values over a 60-move game, 3.93 s total, cancel cleared the UI in 65 ms and the page
+      kept working.
 - [ ] **A9 Share link and export** — position kept in the URL hash so a link reopens the same
       review; PGN download with eval comments.
 - [ ] **A10 i18n scaffold** — every UI string in one table, English only for now, no hardcoded
