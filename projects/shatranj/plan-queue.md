@@ -97,9 +97,9 @@ the lock. When two agents push at once the second does `git pull --rebase` and p
 
 - [x] **A15 The review is deterministic** — check: `npm test && npm run build` · files: src/lib/engine.ts, src/lib/gameReview.ts, tests/gameReview.test.ts · done: 233 tests, build 319.62 kB (102.22 kB gzip); three browser runs byte-identical · commit: 09570f6
       Reviewing the same PGN twice must give the same labels, accuracies and evals: a fixed depth, one thread, a fixed hash, and no time-based limit anywhere in the review path. Pin it with a test, and diff two runs of the same game in the browser.
-- [~] **A16 Best means the engine's move** — check: `npm test && npm run build` · files: src/lib/review.ts, src/lib/gameReview.ts, tests/review.test.ts · claimed: chain 2027-01-02T17:35Z · branch: item/a16
+- [x] **A16 Best means the engine's move** — check: `npm test && npm run build` · files: src/lib/review.ts, src/lib/gameReview.ts, tests/review.test.ts · done: 272 tests, build 320.51 kB (102.50 kB gzip); best = the engine's own UCI pick · commit: c4bb2bb
       A move is labelled best only when it is the engine's own top choice for that position, not merely when the win% drop is 2 or less. Pass the engine's best move into the review input and use it; a move that keeps the win% but is not the engine's pick is good, not best.
-- [ ] **A17 Accuracy by the lichess formula** — check: `npm test && npm run build` · files: src/lib/review.ts, tests/review.test.ts
+- [~] **A17 Accuracy by the lichess formula** — check: `npm test && npm run build` · files: src/lib/review.ts, tests/review.test.ts · claimed: chain 2027-01-02T17:40Z · branch: item/a17
       A side's accuracy is a plain mean of its moves today. Use the published lichess accuracy: per-move accuracy from the win% drop, and a side's accuracy as the harmonic mean weighted by the volatility of the positions. Put the formula and its source in the module header, with a test on a known game.
 - [ ] **A18 Forced moves and dead positions** — check: `npm test && npm run build` · files: src/lib/review.ts, tests/review.test.ts
       A move that is the only legal move, or the only move that does not lose at once, is best whatever the win% says. A move played in an already-decided position (win% under 5 or over 95) is never called a blunder. Test both.
