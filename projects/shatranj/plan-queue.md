@@ -128,7 +128,7 @@ the lock. When two agents push at once the second does `git pull --rebase` and p
 
 ## The look and the feel (UI/UX, after the review is rigid)
 
-- [~] **A29 A design system in one place** — check: `npm test && npm run build` · files: src/styles.css, docs/design.md · claimed: chain 2027-01-02T18:01Z · branch: item/a29
+- [x] **A29 A design system in one place** — check: `npm test && npm run build` · files: src/styles.css, docs/design.md · done: tests 409/409, build 325.78 kB; 72 tokens, light theme, contrast 0 failures in both themes, docs/design.md · commit: 4ce73a2
       Colour, spacing, radius and type-scale tokens as CSS variables in one block; light and dark from prefers-color-scheme; docs/design.md records the tokens and the rules they follow (WCAG 2.2 AA is the floor). The page must look the same or better at 375 px and 1280 px.
 - [ ] **A30 A first screen that tells you what to do** — check: `npm test && npm run build` · files: src/App.tsx, src/components/EmptyState.tsx, src/lib/sampleGames.ts, tests/sampleGames.test.ts, src/i18n/en.ts, src/styles.css
       An empty state: "Paste a PGN, open a file, or start with a classic" — three built-in games as buttons (Opera Game 1858, Kasparov–Topalov 1999, Réti–Tartakower 1910), drag-and-drop a .pgn file anywhere on the page, and an Open file button.
@@ -136,7 +136,7 @@ the lock. When two agents push at once the second does `git pull --rebase` and p
       The side panel stops being one long stack: the board, the moves and the review each get their own zone (tabs or a clear order); the PGN and FEN boxes collapse behind an Import button once a game is loaded; the board and the stepper stay visible without scrolling at 1280x800.
 - [x] **A32 A review card that reads like a report** — check: `npm test && npm run build` · files: src/components/ReviewPanel.tsx, src/i18n/en.ts · done: tests 409/409, build 325.78 kB (104.08 kB gzip); report card with accuracy bars, label-count chips, critical moments with eval · commit: 418ab7b
       Both accuracies as big numbers with a small bar, chips for the label counts (best 22, good 7, inaccuracy 2, mistake 1, blunder 1), the critical moments with the eval and the move, and the depth line.
-- [~] **A33 The eval bar and the engine, made legible** — check: `npm test && npm run build` · files: src/components/EvalBar.tsx, src/components/EngineStatus.tsx, src/i18n/en.ts · claimed: chain 2027-01-02T18:09Z · branch: item/a33
+- [x] **A33 The eval bar and the engine, made legible** — check: `npm test && npm run build` · files: src/components/EvalBar.tsx, src/components/EngineStatus.tsx, src/i18n/en.ts · done: tests 409/409, build 325.70 kB; wider eval bar, one engine line, quiet analysing indicator · commit: bff7ee1
       A wider bar with the number beside it (M3 for mate), the engine line cut to one honest sentence, and "analysing…" as a quiet indicator instead of text noise.
 - [ ] **A34 A move list that is easy to read** — check: `npm test && npm run build` · files: src/components/MoveList.tsx, src/styles.css
       One row per move pair (1. e4 e5), a coloured dot or symbol per label, the current move highlighted and scrolled into view, click and keyboard both work.
@@ -147,6 +147,9 @@ the lock. When two agents push at once the second does `git pull --rebase` and p
 
 - [ ] **A37 Depth 12 is too shallow for tactics** — check: `npm test && npm run build` · files: src/lib/engine.ts, src/lib/gameReview.ts, tests/gameReview.test.ts
       A24's lichess cross-check found two moves labelled wrong at the review's depth 12: Opera Game 15.Bxd7+ called a mistake (at depth 22 it is best, drop ~0) and Kasparov-Topalov 34.Qa1+ called a blunder (at depth 22 White is +3.66, best). Raise the review depth (or extend the search when the best move and the played move differ sharply) and re-measure against the same 11 lichess positions: the sign must agree on all of them, or say what still does not.
+
+- [~] **A38 Style the review card with the new tokens** — check: `npm test && npm run build` · files: src/components/ReviewPanel.css, src/components/ReviewPanel.tsx · claimed: chain 2027-01-02T18:12Z · branch: item/a38
+      A32 added .accBar, .accBarFill, .chips, .chip, .chipName, .chipCount, .critMeta and .critEval to the review panel but the CSS for them never landed, so the accuracy bars render at zero height and the chips fall back to plain text. Style them from the token block in src/styles.css (A29), in the same component CSS file.
 
 ## After v1
 
