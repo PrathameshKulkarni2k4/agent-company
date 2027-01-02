@@ -6,9 +6,13 @@ A run reads it, takes the **first unchecked item**, does it, ticks the box, comm
 ## The loop runs on completion
 
 The queue is chained, not ticked on a clock: **when an agent's result arrives, the same turn
-verifies it, merges it, ticks the box and starts the next item immediately**. A scheduled run
-is only a watchdog: it restarts the chain from the first unchecked item if a result never
-arrived or a run was cut short.
+verifies it, merges it, ticks the box and starts the next item immediately**.
+
+The scheduled task is a watchdog, not the driver. It fires every two hours (`0 */2 * * *`,
+Asia/Kolkata, cron name **shatranj queue watchdog**) and only does something when the chain
+has stalled: it takes the first unchecked item and restarts the chain from there. If the
+chain is healthy — the newest commit on `shatranj` main is under 45 minutes old — it says so
+in one line and stops. When the last item is ticked, the watchdog deletes itself.
 
 ## How an item is done
 
@@ -20,6 +24,20 @@ arrived or a run was cut short.
 3. Verify the result: the build passes, the suite passes, and the change can be seen — a
    measured number or a screenshot, never "it looks fine".
 4. Tick the box here, commit, push, report one line: what was done, what is next.
+
+## The build environment (read this first)
+
+- The sandbox runs Node 20; CI runs Node 22 (`actions/setup-node`). Vitest 5 warns
+  EBADENGINE on Node 20 but runs — do not try to upgrade Node.
+- **npm 10 crashes** on the vitest 5 peer tree ("Cannot read properties of null (reading
+  'edgesOut')"). Run `npm install -g npm@11` first; the workflows do the same.
+- Check locally: `npm install` → `npm test` → `npm run build` (that is `tsc --noEmit && vite build`).
+- The deploy is the workflow **Test, build and deploy to GitHub Pages**:
+  `gh run list -R PrathameshKulkarni2k4/shatranj --limit 1`. Green means the live site has it.
+- The GitHub app cannot create repos, enable Pages or re-run a workflow (403). Those are
+  owner actions in the browser; a new push is the way to re-trigger.
+- The sandbox cannot curl `*.github.io` (not on the egress allowlist) — check the live site
+  with the browser tools.
 
 ## The rules every item keeps
 
