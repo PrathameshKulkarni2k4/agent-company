@@ -44,7 +44,8 @@ separated by ` · `:
 
 The description sits under the headline, indented, and is never parsed. One item, one check: a check
 that cannot fail is not a check, and an item with two checks is two items. No field value may contain
-` · `.
+` · `. Items are every `- [ ]` / `- [x]` line in the file, whatever section it sits under — a queue
+groups its items by theme — and fenced code blocks are skipped.
 
 ## The four states
 
