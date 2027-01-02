@@ -25,6 +25,14 @@ in one line and stops. When the last item is ticked, the watchdog deletes itself
    measured number or a screenshot, never "it looks fine".
 4. Tick the box here, commit, push, report one line: what was done, what is next.
 
+## Parallel work
+
+An item runs alone only when it shares a file with another item. Two items that own disjoint
+files may run at the same time, one agent per item, one owner per file: A4 owns
+`src/lib/engine.ts`, the worker and `public/engine/`; A6 owns `src/lib/review.ts` and its
+test. Items that both edit `src/App.tsx` or `src/styles.css` stay serial — that shared file is
+the lock. When two agents push at once the second does `git pull --rebase` and pushes again.
+
 ## The build environment (read this first)
 
 - The sandbox runs Node 20; CI runs Node 22 (`actions/setup-node`). Vitest 5 warns
@@ -62,8 +70,10 @@ in one line and stops. When the last item is ticked, the watchdog deletes itself
       viewOnly, last-move highlight), `src/components/MoveList.tsx`, `src/App.tsx` (PGN box,
       Load game, ← → Home End, click a move). Tests 9/9, build 289.31 kB (92.51 kB gzip).
       Checked on the live site: a 4-move PGN loaded, click set ply 3, ArrowRight moved to 4.
-- [ ] **A3 Position tools** — FEN box, flip board, copy FEN or PGN; a broken FEN shows a plain
-      message, never a crash.
+- [x] **A3 Position tools** — DONE: `src/lib/fen.ts` (readFen / isValidFen, plain messages,
+      never throws), FEN box with Load FEN (Enter loads), flip board via chessground
+      orientation, copy FEN / copy PGN with a short Copied note, `tests/fen.test.ts` (6 tests).
+      Suite 15/15, build 291.39 kB (93.07 kB gzip), deploy green on 3225526.
 - [ ] **A4 Engine in a worker** — Stockfish 19 lite-single boots in a Web Worker, answers
       `uci`, `position`, `go`; the page stays responsive and the boot time is measured.
 - [ ] **A5 Live analysis** — eval bar, best-move arrow, three lines; updates within a second
