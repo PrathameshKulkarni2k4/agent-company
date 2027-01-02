@@ -154,7 +154,7 @@ the lock. When two agents push at once the second does `git pull --rebase` and p
 - [ ] **A39 Wire A27's alternatives search into the app** — check: `npm test && npm run build` · files: src/App.tsx, tests/app.test.ts
       A27's alternatives search is inert: it only runs when reviewParsedGame is given an AlternativesEvaluator, and the production caller in App.tsx does not pass one. Add the fifth argument { evaluateAlternatives: (fen, multipv) => engine.analyseAlternativesForReview(fen, multipv).then((r) => r.lines) } and confirm on a game with a blunder that the label changes.
 
-- [~] **A40 A shorter share link** — check: `npm test && npm run build` · files: src/lib/share.ts, tests/share.test.ts · claimed: chain 2027-01-02T18:28Z · branch: item/a40
+- [x] **A40 A shorter share link** — check: `npm test && npm run build` · files: src/lib/share.ts, tests/share.test.ts · done: tests 465/465, build 335.31 kB (107.34 kB gzip); Opera Game link 288 -> 42 chars, 100-move game 170 · commit: af9a572
       The hash carries the whole PGN, base64url'd: a 100-move game is about 800 characters. Encode the moves compactly instead (an index into the legal-move list per half-move, headers optional) and keep the current #pgn= links decodable. Target: a 100-move game under 250 characters.
 
 ## After v1
