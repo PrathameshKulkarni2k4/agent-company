@@ -4,9 +4,9 @@
 |---|---|
 | Owner | Prathamesh Kulkarni |
 | Started | 2 January 2027 |
-| Deadline | One item at a time; A2 next |
+| Deadline | One item at a time; A11 next |
 | Stack | React + Vite + TypeScript, chessground, chess.js, Stockfish 19 (WASM) |
-| State | A1 shipped. A2 (board and move list) next. |
+| State | A1–A10 shipped. A11 (mobile, keyboard, accessibility) next. |
 | Repo | https://github.com/PrathameshKulkarni2k4/shatranj |
 | Live | https://prathameshkulkarni2k4.github.io/shatranj/ |
 
@@ -38,10 +38,12 @@ costs the site nothing per user.
 | Milestone | What it is | State |
 |---|---|---|
 | A1 | Repo, app shell, CI, first deploy | Shipped. Live on GitHub Pages. |
-| A2 | Board and move list: chessground + chess.js, PGN paste, arrow-key stepping | Next |
-| A3–A5 | Position tools, the engine worker, live analysis | Pending |
-| A6–A9 | Scoring model, review screen, progress, share link | Pending |
-| A10–A12 | i18n scaffold, mobile and accessibility, QA gate and v1.0.0 | Pending |
+| A2 | Board and move list: chessground + chess.js, PGN paste, arrow-key stepping | Shipped. |
+| A3–A5 | Position tools, the engine worker, live analysis | Shipped. |
+| A6 | The scoring model | Shipped. |
+| A7–A9 | Review screen, progress and cancel, share link | Shipped. |
+| A10 | i18n scaffold | Shipped. |
+| A11–A12 | Mobile, keyboard, accessibility; QA gate and v1.0.0 | Next: A11 |
 
 The queue, with the check for each item, is in [plan-queue.md](plan-queue.md).
 

@@ -19,3 +19,11 @@ jobs:
 
       - name: Check ORG.md is up to date
         run: python3 tools/org.py --check
+
+      - name: Check the plan queues
+        run: |
+          for queue in projects/*/plan-queue.md; do
+            case "$queue" in projects/_template/*) continue;; esac
+            echo "--- $queue"
+            python3 tools/queue.py "$queue" --check || exit 1
+          done

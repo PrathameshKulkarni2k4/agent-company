@@ -23,6 +23,7 @@ Generated from the role files by `tools/org.py`. Do not edit by hand: run
 | Narrative Designer | [`agents/design/narrative-designer/SKILL.md`](agents/design/narrative-designer/SKILL.md) | The story and the order it is revealed in. |
 | Level Designer | [`agents/design/level-designer/SKILL.md`](agents/design/level-designer/SKILL.md) | The layout files: the string map and the waypoint list. |
 | Researcher | [`agents/design/researcher/SKILL.md`](agents/design/researcher/SKILL.md) | The reference list: the games, films and places worth studying, and what to take from each. |
+| Product Designer | [`agents/design/product-designer/SKILL.md`](agents/design/product-designer/SKILL.md) | The user flow for each task: the steps, the screens, the way back. |
 
 ## Engineering
 
@@ -33,6 +34,9 @@ Generated from the role files by `tools/org.py`. Do not edit by hand: run
 | UI Engineer | [`agents/engineering/ui-engineer/SKILL.md`](agents/engineering/ui-engineer/SKILL.md) | The HUD and every screen: title, pause, end, panel. |
 | Tools Engineer | [`agents/engineering/tools-engineer/SKILL.md`](agents/engineering/tools-engineer/SKILL.md) | The build and asset scripts. |
 | DevOps Engineer | [`agents/engineering/devops-engineer/SKILL.md`](agents/engineering/devops-engineer/SKILL.md) | The CI workflow: tests, build, deploy. |
+| Backend Engineer | [`agents/engineering/backend-engineer/SKILL.md`](agents/engineering/backend-engineer/SKILL.md) | The API endpoints and their input validation. |
+| Frontend Engineer | [`agents/engineering/frontend-engineer/SKILL.md`](agents/engineering/frontend-engineer/SKILL.md) | The pages and components, and the routes between them. |
+| Mobile Engineer | [`agents/engineering/mobile-engineer/SKILL.md`](agents/engineering/mobile-engineer/SKILL.md) | The app's screens and navigation, in Kotlin and Jetpack Compose unless the charter says otherwise. |
 
 ## Art
 
@@ -56,6 +60,7 @@ Generated from the role files by `tools/org.py`. Do not edit by hand: run
 | QA Engineer | [`agents/quality/qa-engineer/SKILL.md`](agents/quality/qa-engineer/SKILL.md) | The test suite and the regression list. |
 | Playtest Lead | [`agents/quality/playtest-lead/SKILL.md`](agents/quality/playtest-lead/SKILL.md) | The playtest script and the scorecard. |
 | Accessibility Reviewer | [`agents/quality/accessibility-reviewer/SKILL.md`](agents/quality/accessibility-reviewer/SKILL.md) | The accessibility audit of the built game. |
+| Security Reviewer | [`agents/quality/security-reviewer/SKILL.md`](agents/quality/security-reviewer/SKILL.md) | The security review of a release or a change: auth, access rules, input, secrets, dependencies. |
 
 ## Writing
 

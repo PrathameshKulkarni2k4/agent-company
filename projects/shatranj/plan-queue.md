@@ -60,66 +60,41 @@ the lock. When two agents push at once the second does `git pull --rebase` and p
 
 ## The queue
 
-- [x] **A1 Repo and first deploy** — DONE: public repo under GPL-3.0, Vite + React + TS app
-      shell (`src/App.tsx`, `src/lib/app.ts`, `src/styles.css`), vitest smoke test
-      (`tests/app.test.ts`), CI and Pages workflows, live at
-      https://prathameshkulkarni2k4.github.io/shatranj/. CI: tests 2/2, build 218.92 kB
-      (68.61 kB gzip).
-- [x] **A2 Board and move list** — DONE: `src/lib/pgn.ts` (parsePgn: one FEN per half-move,
-      from/to per move, errors never thrown), `src/components/Board.tsx` (chessground,
-      viewOnly, last-move highlight), `src/components/MoveList.tsx`, `src/App.tsx` (PGN box,
-      Load game, ← → Home End, click a move). Tests 9/9, build 289.31 kB (92.51 kB gzip).
-      Checked on the live site: a 4-move PGN loaded, click set ply 3, ArrowRight moved to 4.
-- [x] **A3 Position tools** — DONE: `src/lib/fen.ts` (readFen / isValidFen, plain messages,
-      never throws), FEN box with Load FEN (Enter loads), flip board via chessground
-      orientation, copy FEN / copy PGN with a short Copied note, `tests/fen.test.ts` (6 tests).
-      Suite 15/15, build 291.39 kB (93.07 kB gzip), deploy green on 3225526.
-- [x] **A4 Engine in a worker** — DONE: `public/engine/stockfish-19-lite-single.js` + `.wasm`
-      (1.85 MB), `src/lib/engine.ts` (Engine.boot/analyse/stop/destroy + pure helpers
-      parseBestMove, parseInfo, formatScore, toWhitePerspective, turnFromFen, engineUrl),
-      `src/components/EngineStatus.tsx`, `tests/engine.test.ts` (23 tests). Boot measured
-      0.14-0.15 s in headless Chromium on localhost; depth 12 from the start position gives
-      bestmove e2e4, score cp 31, about 95 ms. Suite 67/67, build 296.79 kB (94.96 kB gzip),
-      commit 134122d.
-- [x] **A5 Live analysis** — DONE: `src/lib/analysis.ts` (scoreToWhiteShare, formatEval, pvToSan,
-      bestMoveArrow), `src/lib/useLiveAnalysis.ts` (one shared Engine for the page, restarts the
-      MultiPV-3 search on every FEN change), `src/components/EvalBar.tsx`, `LinesPanel.tsx`,
-      Board.tsx autoShapes arrow, EngineStatus.tsx now display-only. `engine.ts` gained
-      setOption and analyseLines. 94 tests, build 300.74 kB (96.23 kB gzip). Measured in
-      headless Chromium: a move click repaints the bar, arrow and lines in 24-50 ms, full
-      depth-12 three-line search lands 0.2-0.3 s after the click; exactly one Worker.
-- [x] **A6 The scoring model** — DONE: `src/lib/review.ts` (winPercent on the lichess logistic
-      curve, classify by win% drop: best ≤ 2, inaccuracy ≥ 10, mistake ≥ 20, blunder ≥ 30,
-      moveAccuracy, reviewGame, winDrop), `tests/review.test.ts` (29 tests). Every number is
-      from the mover's point of view. Commit c510dc3.
-- [x] **A7 The review screen** — DONE: `src/lib/gameReview.ts` (toMoverPerspective,
-      buildMoveInputs, reviewParsedGame, criticalMoments), `src/lib/reviewLabels.ts`,
-      `src/components/ReviewPanel.tsx` (both accuracy % big, legend, critical-moments list that
-      jumps), MoveList badges, a Review game button that runs a second Engine over every
-      position at depth 12 and destroys it afterwards. 114 tests, build 305.88 kB
-      (97.83 kB gzip). Measured: 60-move game reviewed in 3.6 s, 10-move in 1.5 s.
-- [x] **A8 Progress and cancel** — DONE: `src/lib/reviewProgress.ts` (reviewRunReducer with a
-      runId token, reviewPercent, reviewProgressText), `<progress>` bar + "reviewing position
-      34 of 121 · 28%" + Cancel button; cancel destroys the review Worker and clears the
-      state. 138 tests, build 308.14 kB (98.39 kB gzip). Measured: the bar advanced through 35
-      values over a 60-move game, 3.93 s total, cancel cleared the UI in 65 ms and the page
-      kept working.
-- [x] **A9 Share link and export** — DONE: `src/lib/share.ts` (encodeShare/decodeShare, base64url
-      `#pgn=<b64url>&ply=N`, junk returns null), `src/lib/pgnExport.ts` (buildPgn, evalComment,
-      evalAfterEachMove, readPgnHeaders), Copy link and Download PGN buttons, the hash kept
-      current with replaceState. 179 tests, build 312.44 kB (100.12 kB gzip). Measured: a
-      shared link loads at its ply, ArrowRight rewrites the hash without growing history, a
-      reviewed game downloads with `[%eval 0.28]` / `[%eval #1]` and accuracy headers.
-- [x] **A10 i18n scaffold** — DONE: `src/i18n/en.ts` (73 keys), `src/i18n/index.ts` (t, setLanguage,
-      getLanguage, tableKeys), every literal in App.tsx, the six components and the lib
-      modules that produce text now goes through t(); rendered HTML diffed identical to the
-      previous commit. `tests/i18n.test.ts` (15 tests, incl. no key unused, no English text
-      node left in a .tsx). 194 tests, build 315.89 kB (101.23 kB gzip). index.html title and
-      meta description stay static English.
-- [ ] **A11 Mobile, keyboard, accessibility** — touch drag works, full keyboard navigation,
-      Lighthouse 90+, no overflow at 375 px.
-- [ ] **A12 QA gate and v1 tag** — three browsers, suite green, one real game reviewed end to
-      end, then tag v1.0.0.
+- [x] **A1 Repo and first deploy** — done: tests 2/2, build 218.92 kB (68.61 kB gzip), live
+      public repo under GPL-3.0, Vite + React + TS app shell (`src/App.tsx`, `src/lib/app.ts`, `src/styles.css`), vitest smoke test (`tests/app.test.ts`), CI and Pages workflows, live at https://prathameshkulkarni2k4.github.io/shatranj/. CI: tests 2/2, build 218.92 kB (68.61 kB gzip).
+
+- [x] **A2 Board and move list** — done: tests 9/9, build 289.31 kB (92.51 kB gzip), live site checked
+      `src/lib/pgn.ts` (parsePgn: one FEN per half-move, from/to per move, errors never thrown), `src/components/Board.tsx` (chessground, viewOnly, last-move highlight), `src/components/MoveList.tsx`, `src/App.tsx` (PGN box, Load game, ← → Home End, click a move). Tests 9/9, build 289.31 kB (92.51 kB gzip). Checked on the live site: a 4-move PGN loaded, click set ply 3, ArrowRight moved to 4.
+
+- [x] **A3 Position tools** — done: suite 15/15, build 291.39 kB (93.07 kB gzip), deploy green · commit: 3225526
+      `src/lib/fen.ts` (readFen / isValidFen, plain messages, never throws), FEN box with Load FEN (Enter loads), flip board via chessground orientation, copy FEN / copy PGN with a short Copied note, `tests/fen.test.ts` (6 tests). Suite 15/15, build 291.39 kB (93.07 kB gzip), deploy green on 3225526.
+
+- [x] **A4 Engine in a worker** — done: suite 67/67, build 296.79 kB (94.96 kB gzip), boot 0.14-0.15 s · commit: 134122d
+      `public/engine/stockfish-19-lite-single.js` + `.wasm` (1.85 MB), `src/lib/engine.ts` (Engine.boot/analyse/stop/destroy + pure helpers parseBestMove, parseInfo, formatScore, toWhitePerspective, turnFromFen, engineUrl), `src/components/EngineStatus.tsx`, `tests/engine.test.ts` (23 tests). Boot measured 0.14-0.15 s in headless Chromium on localhost; depth 12 from the start position gives bestmove e2e4, score cp 31, about 95 ms. Suite 67/67, build 296.79 kB (94.96 kB gzip), commit 134122d.
+
+- [x] **A5 Live analysis** — done: 94 tests, build 300.74 kB (96.23 kB gzip), repaint 24-50 ms
+      `src/lib/analysis.ts` (scoreToWhiteShare, formatEval, pvToSan, bestMoveArrow), `src/lib/useLiveAnalysis.ts` (one shared Engine for the page, restarts the MultiPV-3 search on every FEN change), `src/components/EvalBar.tsx`, `LinesPanel.tsx`, Board.tsx autoShapes arrow, EngineStatus.tsx now display-only. `engine.ts` gained setOption and analyseLines. 94 tests, build 300.74 kB (96.23 kB gzip). Measured in headless Chromium: a move click repaints the bar, arrow and lines in 24-50 ms, full depth-12 three-line search lands 0.2-0.3 s after the click; exactly one Worker.
+
+- [x] **A6 The scoring model** — done: tests 29/29, build ok · commit: c510dc3
+      `src/lib/review.ts` (winPercent on the lichess logistic curve, classify by win% drop: best ≤ 2, inaccuracy ≥ 10, mistake ≥ 20, blunder ≥ 30, moveAccuracy, reviewGame, winDrop), `tests/review.test.ts` (29 tests). Every number is from the mover's point of view. Commit c510dc3.
+
+- [x] **A7 The review screen** — done: 114 tests, build 305.88 kB (97.83 kB gzip), 60-move review 3.6 s
+      `src/lib/gameReview.ts` (toMoverPerspective, buildMoveInputs, reviewParsedGame, criticalMoments), `src/lib/reviewLabels.ts`, `src/components/ReviewPanel.tsx` (both accuracy % big, legend, critical-moments list that jumps), MoveList badges, a Review game button that runs a second Engine over every position at depth 12 and destroys it afterwards. 114 tests, build 305.88 kB (97.83 kB gzip). Measured: 60-move game reviewed in 3.6 s, 10-move in 1.5 s.
+
+- [x] **A8 Progress and cancel** — done: 138 tests, build 308.14 kB (98.39 kB gzip), cancel 65 ms
+      `src/lib/reviewProgress.ts` (reviewRunReducer with a runId token, reviewPercent, reviewProgressText), `<progress>` bar + "reviewing position 34 of 121 · 28%" + Cancel button; cancel destroys the review Worker and clears the state. 138 tests, build 308.14 kB (98.39 kB gzip). Measured: the bar advanced through 35 values over a 60-move game, 3.93 s total, cancel cleared the UI in 65 ms and the page kept working.
+
+- [x] **A9 Share link and export** — done: 179 tests, build 312.44 kB (100.12 kB gzip), shared link loads at its ply
+      `src/lib/share.ts` (encodeShare/decodeShare, base64url `#pgn=<b64url>&ply=N`, junk returns null), `src/lib/pgnExport.ts` (buildPgn, evalComment, evalAfterEachMove, readPgnHeaders), Copy link and Download PGN buttons, the hash kept current with replaceState. 179 tests, build 312.44 kB (100.12 kB gzip). Measured: a shared link loads at its ply, ArrowRight rewrites the hash without growing history, a reviewed game downloads with `[%eval 0.28]` / `[%eval #1]` and accuracy headers.
+
+- [x] **A10 i18n scaffold** — done: 194 tests, build 315.89 kB (101.23 kB gzip), 73 keys, HTML identical
+      `src/i18n/en.ts` (73 keys), `src/i18n/index.ts` (t, setLanguage, getLanguage, tableKeys), every literal in App.tsx, the six components and the lib modules that produce text now goes through t(); rendered HTML diffed identical to the previous commit. `tests/i18n.test.ts` (15 tests, incl. no key unused, no English text node left in a .tsx). 194 tests, build 315.89 kB (101.23 kB gzip). index.html title and meta description stay static English.
+
+- [ ] **A11 Mobile, keyboard, accessibility** — check: manual: touch drag, keyboard only, Lighthouse 90+, no overflow at 375 px · files: src/styles.css, src/components/Board.tsx, src/App.tsx
+      touch drag works, full keyboard navigation, Lighthouse 90+, no overflow at 375 px.
+
+- [ ] **A12 QA gate and v1 tag** — check: `npm test && npm run build` · files: tests/, .github/workflows/deploy.yml
+      three browsers, suite green, one real game reviewed end to end, then tag v1.0.0.
 
 ## After v1
 

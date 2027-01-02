@@ -3,6 +3,7 @@
 
 Run:  python3 tools/brief.py --role gameplay-engineer --project overtime --out brief.md
       python3 tools/brief.py --role agents/art/vfx-artist/SKILL.md --project overtime
+      python3 tools/brief.py --role ui-engineer --project shatranj --item A7
 """
 import argparse
 import os
@@ -56,7 +57,37 @@ def charter_summary(text):
     return "%s\n\n%s" % ("**" + title.replace("Project charter — ", "") + "**", "\n".join(parts))
 
 
-def build(role_rel, role_text, project, charter_text, milestone):
+ITEM_RE = (
+    r"^- \[[ xX~!]\] \*\*(%s)\s+([^*]+?)\*\*\s*(?:\u2014\s*(.*))?$"
+)
+
+
+def queue_item(project, item_id):
+    """The item's title, fields and description from the project's plan-queue.md, or None."""
+    path = os.path.join(ROOT, "projects", project, "plan-queue.md")
+    if not os.path.isfile(path):
+        return None
+    with open(path, encoding="utf-8") as handle:
+        lines = handle.read().splitlines()
+    for index, line in enumerate(lines):
+        match = re.match(ITEM_RE % re.escape(item_id), line)
+        if not match:
+            continue
+        desc = []
+        for following in lines[index + 1:]:
+            if not following.startswith("      "):
+                break
+            desc.append(following.strip())
+        return {
+            "id": item_id,
+            "title": match.group(2).strip(),
+            "fields": (match.group(3) or "").strip(),
+            "description": " ".join(desc),
+        }
+    return None
+
+
+def build(role_rel, role_text, project, charter_text, milestone, item=None):
     name = os.path.basename(os.path.dirname(role_rel))
     title = next(
         (l[2:].strip() for l in role_text.splitlines() if l.startswith("# ")),
@@ -67,7 +98,11 @@ def build(role_rel, role_text, project, charter_text, milestone):
         "",
         "- **Role:** `%s`" % role_rel,
         "- **Project:** %s" % project,
-        "- **Milestone:** %s" % (milestone or "<fill in: what must exist when this is done>"),
+        "- **Milestone:** %s"
+        % (
+            milestone
+            or (item["title"] if item else "<fill in: what must exist when this is done>")
+        ),
         "",
         "---",
         "",
@@ -87,6 +122,19 @@ def build(role_rel, role_text, project, charter_text, milestone):
         "",
         "---",
         "",
+    ]
+    if item:
+        lines += [
+            "## THE QUEUE ITEM",
+            "",
+            "**%s %s** \u2014 %s" % (item["id"], item["title"], item["fields"]),
+            "",
+            item["description"],
+            "",
+            "---",
+            "",
+        ]
+    lines += [
         "## THE WORK",
         "",
         "- <fill in: the files to add or change, and what each one must do>",
@@ -103,6 +151,11 @@ def build(role_rel, role_text, project, charter_text, milestone):
         "- the test and build output, pasted",
         "- a list of every file added or changed and why",
         "- anything you could not do, said plainly",
+        "- the report block from `docs/report-template.md`: DONE, CHANGED, CHECKED, NOT CHECKED, then OPEN and NEXT",
+    ]
+    if item and "check:" in item["fields"]:
+        lines += ["- the item's check passes: %s" % item["fields"].split("check:", 1)[1].split("\u00b7")[0].strip()]
+    lines += [
         "",
         "---",
         "",
@@ -118,6 +171,7 @@ def main():
     parser.add_argument("--project", required=True, help="project name under projects/")
     parser.add_argument("--out", help="write the brief here instead of stdout")
     parser.add_argument("--milestone", help="one line: what must exist when this is done")
+    parser.add_argument("--item", help="a queue item id (e.g. A7) to pull from the project's plan-queue.md")
     args = parser.parse_args()
 
     role_rel = find_role(args.role)
@@ -134,7 +188,15 @@ def main():
     with open(charter, encoding="utf-8") as handle:
         charter_text = handle.read()
 
-    brief = build(role_rel, role_text, args.project, charter_text, args.milestone)
+    item = None
+    if args.item:
+        item = queue_item(args.project, args.item)
+        if item is None:
+            print("error: no item %s in projects/%s/plan-queue.md" % (args.item, args.project),
+                  file=sys.stderr)
+            return 2
+
+    brief = build(role_rel, role_text, args.project, charter_text, args.milestone, item)
     if args.out:
         with open(args.out, "w", encoding="utf-8") as handle:
             handle.write(brief)
