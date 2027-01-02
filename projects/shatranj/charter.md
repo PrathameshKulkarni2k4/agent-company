@@ -4,9 +4,9 @@
 |---|---|
 | Owner | Prathamesh Kulkarni |
 | Started | 2 January 2027 |
-| Deadline | One item at a time; A7 next |
+| Deadline | One item at a time; A10 next |
 | Stack | React + Vite + TypeScript, chessground, chess.js, Stockfish 19 (WASM) |
-| State | A1–A6 shipped. A7 (the review screen) next. |
+| State | A1–A9 shipped. A10 (the i18n scaffold) next. |
 | Repo | https://github.com/PrathameshKulkarni2k4/shatranj |
 | Live | https://prathameshkulkarni2k4.github.io/shatranj/ |
 
@@ -41,8 +41,8 @@ costs the site nothing per user.
 | A2 | Board and move list: chessground + chess.js, PGN paste, arrow-key stepping | Shipped. |
 | A3–A5 | Position tools, the engine worker, live analysis | Shipped. |
 | A6 | The scoring model | Shipped. |
-| A7–A9 | Review screen, progress and cancel, share link | Next: A7 |
-| A10–A12 | i18n scaffold, mobile and accessibility, QA gate and v1.0.0 | Pending |
+| A7–A9 | Review screen, progress and cancel, share link | Shipped. |
+| A10–A12 | i18n scaffold, mobile and accessibility, QA gate and v1.0.0 | Next: A10 |
 
 The queue, with the check for each item, is in [plan-queue.md](plan-queue.md).
 

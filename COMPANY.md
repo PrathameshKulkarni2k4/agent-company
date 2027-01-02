@@ -49,7 +49,7 @@ project hires is in [docs/hiring.md](docs/hiring.md#which-roles-a-project-hires)
 | Project | Charter | Org | State |
 |---|---|---|---|
 | Overtime | [projects/overtime/charter.md](projects/overtime/charter.md) | [projects/overtime/org.md](projects/overtime/org.md) | M1 shipped, M2 next |
-| Shatranj | [projects/shatranj/charter.md](projects/shatranj/charter.md) | — (the queue is the plan) | A1–A6 shipped, A7 next |
+| Shatranj | [projects/shatranj/charter.md](projects/shatranj/charter.md) | — (the queue is the plan) | A1–A9 shipped, A10 next |
 
 ## The templates
 
