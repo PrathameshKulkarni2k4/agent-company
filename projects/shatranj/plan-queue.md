@@ -107,13 +107,13 @@ the lock. When two agents push at once the second does `git pull --rebase` and p
       A table of hand-checked cases — mate in 1, a back-rank blunder, stalemate, promotion, en passant, castling, threefold repetition, a game that starts from a [FEN] header — each reviewed with the real engine and asserted, so a later change that breaks one is caught.
 - [x] **A20 The review says how deep it looked** — check: `npm test && npm run build` · files: src/lib/gameReview.ts, src/components/ReviewPanel.tsx, src/App.tsx, src/i18n/en.ts · done: tests 319/319, build 322.86 kB; review shows Stockfish 19, depth 12 and says when the search stopped early · commit: 2862538
       Record the search depth and the engine name in the review result and show it ("Stockfish 19 · depth 12"); a review that ran at a lower depth says so instead of looking final.
-- [ ] **A21 The review survives an engine failure** — check: `npm test && npm run build` · files: src/lib/gameReview.ts, src/App.tsx, tests/gameReview.test.ts
+- [~] **A21 The review survives an engine failure** — check: `npm test && npm run build` · files: src/lib/gameReview.ts, src/App.tsx, tests/gameReview.test.ts · claimed: chain 2027-01-02T17:49Z · branch: item/a21
       If the engine crashes, times out or returns a garbage line mid-review, the run shows an honest error and never presents a partial review as complete. Retry the position once, then fail the run.
 - [~] **A22 A review QA harness in the repo** — check: `npm test && npm run build` · files: scripts/review-qa.mjs, .github/workflows/ci.yml · claimed: chain 2027-01-02T17:44Z · branch: item/a22
       A script that serves the built site, runs a set of real games through the review in headless Chromium and asserts the invariants: one label per move, accuracies 0-100, no NaN, critical moments only mistake or blunder, the same game twice gives the same numbers, a mating move is never a blunder. Run it in CI on every push.
 - [x] **A23 PGN edge cases** — check: `npm test && npm run build` · files: src/lib/pgn.ts, tests/pgn.test.ts · done: tests 319/319, build 322.86 kB (103.23 kB gzip); FEN header game replays from its FEN · commit: 90a842f
       PGNs with comments, variations, NAGs, a [FEN] header (a game from a position), a game with no moves, and a 200-move game: parse and review without error; a bad one still shows the plain message.
-- [ ] **A24 Cross-check three games against lichess** — check: `npm test && npm run build` · files: scripts/lichess-check.mjs, docs/review-method.md
+- [~] **A24 Cross-check three games against lichess** — check: `npm test && npm run build` · files: scripts/lichess-check.mjs, docs/review-method.md · claimed: chain 2027-01-02T17:49Z · branch: item/a24
       Compare our review numbers for three public games against lichess's own analysis of the same games (its API is free), record the differences in docs/review-method.md, and fix what is plainly wrong. If the sandbox cannot reach lichess.org, say so and stop — do not fake a comparison.
 
 ## After v1
