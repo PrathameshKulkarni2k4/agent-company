@@ -157,7 +157,7 @@ the lock. When two agents push at once the second does `git pull --rebase` and p
 - [x] **A40 A shorter share link** — check: `npm test && npm run build` · files: src/lib/share.ts, tests/share.test.ts · done: tests 465/465, build 335.31 kB (107.34 kB gzip); Opera Game link 288 -> 42 chars, 100-move game 170 · commit: af9a572
       The hash carries the whole PGN, base64url'd: a 100-move game is about 800 characters. Encode the moves compactly instead (an index into the legal-move list per half-move, headers optional) and keep the current #pgn= links decodable. Target: a 100-move game under 250 characters.
 
-- [~] **A41 Wire A37's deep extension into the app** — check: `npm test && npm run build` · files: src/App.tsx, tests/app.test.ts · claimed: chain 2027-01-02T18:55Z · branch: item/a41
+- [x] **A41 Wire A37's deep extension into the app** — check: `npm test && npm run build` · files: src/App.tsx, tests/app.test.ts · done: tests 513/513, build 341.32 kB (109.50 kB gzip); deep extension wired: Napoleon 2.3 s -> 12.5 s, extendedDepth 22 · commit: 2aced27
       A37 raised the base depth to 13 (live), but its adaptive half is inert: reviewParsedGame only re-searches a move in doubt to depth 22 when options.evaluateDeep is passed, and App.tsx does not pass it. Add evaluateDeep: (fen) => engine.analyseForReview(fen, reviewSearchAt(REVIEW_EXTENSION.depth)) (see A37's report) and confirm on a game with a mistake that the move gets the deeper score.
 
 - [x] **A42 Say which move is illegal** — check: `npm test && npm run build` · files: src/lib/pgn.ts, tests/pgn.test.ts, src/i18n/en.ts · done: tests 492/492, build 340.32 kB (109.18 kB gzip); says '2…Ne6 is not a legal move.' · commit: e71aacb
