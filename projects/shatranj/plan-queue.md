@@ -81,8 +81,13 @@ the lock. When two agents push at once the second does `git pull --rebase` and p
       0.14-0.15 s in headless Chromium on localhost; depth 12 from the start position gives
       bestmove e2e4, score cp 31, about 95 ms. Suite 67/67, build 296.79 kB (94.96 kB gzip),
       commit 134122d.
-- [ ] **A5 Live analysis** — eval bar, best-move arrow, three lines; updates within a second
-      of the move you click.
+- [x] **A5 Live analysis** — DONE: `src/lib/analysis.ts` (scoreToWhiteShare, formatEval, pvToSan,
+      bestMoveArrow), `src/lib/useLiveAnalysis.ts` (one shared Engine for the page, restarts the
+      MultiPV-3 search on every FEN change), `src/components/EvalBar.tsx`, `LinesPanel.tsx`,
+      Board.tsx autoShapes arrow, EngineStatus.tsx now display-only. `engine.ts` gained
+      setOption and analyseLines. 94 tests, build 300.74 kB (96.23 kB gzip). Measured in
+      headless Chromium: a move click repaints the bar, arrow and lines in 24-50 ms, full
+      depth-12 three-line search lands 0.2-0.3 s after the click; exactly one Worker.
 - [x] **A6 The scoring model** — DONE: `src/lib/review.ts` (winPercent on the lichess logistic
       curve, classify by win% drop: best ≤ 2, inaccuracy ≥ 10, mistake ≥ 20, blunder ≥ 30,
       moveAccuracy, reviewGame, winDrop), `tests/review.test.ts` (29 tests). Every number is
