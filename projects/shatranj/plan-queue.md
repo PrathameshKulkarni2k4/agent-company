@@ -181,9 +181,9 @@ the lock. When two agents push at once the second does `git pull --rebase` and p
 - [x] **A49 The evaluation graph** — check: `npm test && npm run build` · files: src/components/EvalGraph.tsx, src/components/ReviewPanel.tsx, src/styles.css, src/i18n/en.ts · done: tests 553/553, build 497.01 kB (160.51 kB gzip); sparkline above the report card, critical dots, click to jump · commit: fc0d336
       A sparkline of the evaluation over the whole game in the Review tab (the win% per position the review already computes), with the critical moments marked; clicking a point jumps to that move.
 
-- [~] **A50 The depth line says "depth 0 of 13" on a game that ends in mate** — check: `npm test && npm run build` · files: src/lib/gameReview.ts, src/components/ReviewPanel.tsx, tests/gameReview.test.ts · claimed: chain 2027-01-02T19:21Z · branch: item/a50
+- [x] **A50 The depth line says "depth 0 of 13" on a game that ends in mate** — check: `npm test && npm run build` · files: src/lib/gameReview.ts, src/components/ReviewPanel.tsx, tests/gameReview.test.ts · done: tests 558/558, build 497.04 kB (160.53 kB gzip); depth 0 (a finished position) left out of the reduction — mate games read depth 13 · commit: a29ebf1
       lowestDepthReached counts the checkmated position, whose search reports depth 0, so every game ending in mate shows "Stockfish 19 · depth 0 of 13 — the search stopped early". A mate score at depth 0 is a finished position, not a shallow search: leave it out of the lowest-depth reduction and say what the line shows then.
-- [ ] **A51 The review panel is cut off at 1280x800** — check: `npm test && npm run build` · files: src/components/ReviewPanel.tsx, src/components/ReviewPanel.css, src/styles.css
+- [~] **A51 The review panel is cut off at 1280x800** — check: `npm test && npm run build` · files: src/components/ReviewPanel.tsx, src/components/ReviewPanel.css, src/styles.css · claimed: chain 2027-01-02T19:24Z · branch: item/a51
       At 1280x800 the review panel is about 308 px tall and the critical-moments list scrolls with only its first row visible (seen in docs/screenshots/review.png). Let the panel use the height the Review tab has, or make the critical list the scroll box with a visible first two or three rows.
 
 ## After v1
