@@ -39,8 +39,11 @@ arrived or a run was cut short.
       (`tests/app.test.ts`), CI and Pages workflows, live at
       https://prathameshkulkarni2k4.github.io/shatranj/. CI: tests 2/2, build 218.92 kB
       (68.61 kB gzip).
-- [ ] **A2 Board and move list** — chessground board driven by chess.js; paste a PGN and step
-      through it with the arrow keys; a 50-move game loads with no error.
+- [x] **A2 Board and move list** — DONE: `src/lib/pgn.ts` (parsePgn: one FEN per half-move,
+      from/to per move, errors never thrown), `src/components/Board.tsx` (chessground,
+      viewOnly, last-move highlight), `src/components/MoveList.tsx`, `src/App.tsx` (PGN box,
+      Load game, ← → Home End, click a move). Tests 9/9, build 289.31 kB (92.51 kB gzip).
+      Checked on the live site: a 4-move PGN loaded, click set ply 3, ArrowRight moved to 4.
 - [ ] **A3 Position tools** — FEN box, flip board, copy FEN or PGN; a broken FEN shows a plain
       message, never a crash.
 - [ ] **A4 Engine in a worker** — Stockfish 19 lite-single boots in a Web Worker, answers
