@@ -140,7 +140,7 @@ the lock. When two agents push at once the second does `git pull --rebase` and p
       A wider bar with the number beside it (M3 for mate), the engine line cut to one honest sentence, and "analysing…" as a quiet indicator instead of text noise.
 - [x] **A34 A move list that is easy to read** — check: `npm test && npm run build` · files: src/components/MoveList.tsx, src/styles.css · done: tests 482/482; one row per move pair, label colours, current move scrolled into view · commit: c858a0e
       One row per move pair (1. e4 e5), a coloured dot or symbol per label, the current move highlighted and scrolled into view, click and keyboard both work.
-- [ ] **A35 Mobile: the board first** — check: `npm test && npm run build` · files: src/App.tsx, src/styles.css
+- [~] **A35 Mobile: the board first** — check: `npm test && npm run build` · files: src/App.tsx, src/styles.css · claimed: chain 2027-01-02T19:00Z · branch: item/a35
       Under 720 px the board fills the width with the stepper under it, the panel below, and a sticky Review game button; no horizontal scroll.
 - [x] **A36 The finishing words** — check: `npm test && npm run build` · files: src/i18n/en.ts, index.html, README.md · done: tests 482/482, build 338.44 kB; microcopy pass, favicon, footer with licence and credits · commit: c8f6a9e
       A microcopy pass over every string, the page title and description, a favicon, and a footer with the licence and the source link.
