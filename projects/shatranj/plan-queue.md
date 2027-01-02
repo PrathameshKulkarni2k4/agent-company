@@ -163,6 +163,9 @@ the lock. When two agents push at once the second does `git pull --rebase` and p
 - [~] **A42 Say which move is illegal** — check: `npm test && npm run build` · files: src/lib/pgn.ts, tests/pgn.test.ts, src/i18n/en.ts · claimed: chain 2027-01-02T18:47Z · branch: item/a42
       A PGN with an impossible move (the owner pasted one: 1. Nf3 f6 2. b3 Ne6 ...) only says "That PGN could not be read." Say which move failed instead — the move number and the SAN, e.g. "2…Ne6 is not a legal move" — by replaying until the first illegal move and reporting it; keep the plain message for a file that is not a PGN at all.
 
+- [ ] **A43 Say when a game is Chess960** — check: `npm test && npm run build` · files: src/lib/pgn.ts, tests/pgn.test.ts, src/i18n/en.ts
+      The owner's own chess.com game was a Chess960 game ([Variant "Chess960"], [FEN "bbrnkqnr/pppppppp/8/8/8/8/PPPPPPPP/BBRNKQNR w HChc - 0 1"]) and the site only said it could not be read: chess.js refuses a FEN whose castling field is not KQkq. Detect the variant (a Variant header, or a castling field that is not KQkq/-) and say plainly that Chess960 is not supported yet. Full Chess960 support would be its own, much bigger item (chess.js cannot play it).
+
 ## After v1
 
 Playing against the engine · accounts and saved games (Supabase) · puzzles from lichess's CC0
