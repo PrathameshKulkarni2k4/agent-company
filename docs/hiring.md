@@ -5,16 +5,20 @@ A role is one folder with one `SKILL.md`. Nothing else in the company has to cha
 ## Add a role
 
 1. Create `agents/<dept>/<role-name>/SKILL.md`.
-2. Write the frontmatter: `name` (kebab-case), `description` (when to use this role, written so that a
-   delegate can tell it apart from the others), `allowed-tools`.
+2. Write the frontmatter: `name` (kebab-case, the folder name), `description` (when to use this role,
+   written so that a delegate can tell it apart from the others), `allowed-tools`, `reports-to` (a
+   role name, or `owner`), `hires` (`none`, or the roles it may bring in).
 3. Fill the four sections: what the role owns, how it works, what brief it expects, what it delivers.
-   Keep the checklist: it is what the reviewer checks.
-4. Add a row to the department table in [ORG.md](../ORG.md).
+   Keep the checklist: it is what the reviewer checks. Name `docs/report-template.md` in the report
+   block the role delivers.
+4. Run `python3 tools/org.py` to regenerate [ORG.md](../ORG.md) from the role files — it is generated
+   from them, never edited by hand — then `python3 tools/validate.py` to check the file.
 
 ## Add a department
 
 1. Create `agents/<dept>/` with one role inside it.
-2. Add the department to the tables in [ORG.md](../ORG.md) and the list in [COMPANY.md](../COMPANY.md).
+2. Run `python3 tools/org.py` (ORG.md is generated), and add the department to the list in
+   [COMPANY.md](../COMPANY.md).
 
 ## The rules of a good role file
 
@@ -25,6 +29,20 @@ A role is one folder with one `SKILL.md`. Nothing else in the company has to cha
 - **The checklist is the review.** Every item must be something a reviewer can check, not a virtue.
 - **No role is a manager unless it also ships something.** The four management roles each produce a
   file: the org chart, the architecture note, the plan, the review.
+
+## Which roles a project hires
+
+The four management roles (CEO, CTO, Producer, Tech Lead) run every project. Below them, a project
+kind starts with these and leaves the rest on the bench:
+
+| Project kind | Hire first | On the bench by default |
+|---|---|---|
+| Game | game-designer, gameplay-engineer, engine-programmer, ui-engineer, qa-engineer, devops-engineer; then level-designer, narrative-designer, the art roles, audio-designer | frontend-engineer, backend-engineer, mobile-engineer, product-designer |
+| Web | product-designer, frontend-engineer, backend-engineer, qa-engineer, devops-engineer; security-reviewer before a release | the game, art and audio roles, mobile-engineer |
+| Mobile | product-designer, mobile-engineer, backend-engineer, qa-engineer, devops-engineer; security-reviewer before a release | the game, art and audio roles, frontend-engineer |
+
+These are starting points, not rules: the org chart decides, and the smallest org that finishes the
+milestone wins.
 
 ## When to hire
 

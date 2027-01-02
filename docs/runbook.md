@@ -15,7 +15,7 @@ Read four things, in this order, before you brief anyone:
 | The charter | the goal, the non-goals, the cut list | `projects/<name>/charter.md` |
 | The org chart | who is active, the sequence, who is on the bench | `projects/<name>/org.md` |
 | The last report | what shipped, what is open, what was next | the last report in the project folder |
-| The plan | the status of each step: pending, active, done, blocked | the step list in `org.md` |
+| The plan | the status of each step: pending, active, done, blocked | the step list in `org.md`, or `plan-queue.md` |
 
 Then write three lines before you start work:
 
@@ -33,10 +33,13 @@ If the last report has an `OPEN` line, answer it first, or carry it forward into
 
 One step, one worker, one brief.
 
-1. Take the next step from the plan. If its input is not finished, take the step that produces it.
+1. Take the next step from the plan. If its input is not finished, take the step that produces it. In
+   a queue-driven project the plan is `plan-queue.md`: the next step is `tools/queue.py <queue> --next`,
+   and it is claimed (`--claim`) and pushed before the brief goes out — see [plan-queue.md](plan-queue.md).
 2. Write the brief from [brief-template.md](brief-template.md). Paste the role file whole.
-3. Fill the four blocks: `THE WORK` with a file per item, `THE SPEC` with the numbers and their
-   units, `READ FIRST` with the files to open, `DO NOT` with the files another worker holds.
+3. Fill the five blocks: `THE WORK` with a file per item, `THE SPEC` with the numbers and their
+   units, `READ FIRST` with the files to open, `CONSTRAINTS` with the rules of the repo, `DO NOT`
+   with the files another worker holds.
 4. Read the brief back against this list. If any line is blank, the brief is not ready:
    - the role file is pasted, not named
    - every file to create or change is named

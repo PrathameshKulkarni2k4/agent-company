@@ -10,7 +10,9 @@ import sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 AGENTS = os.path.join(ROOT, "agents")
-REQUIRED_KEYS = ("name", "description", "allowed-tools")
+REQUIRED_KEYS = ("name", "description", "allowed-tools", "reports-to", "hires")
+REPORTS_TO_OWNER = "owner"
+HIRES_ANY = ("none", "all roles in ORG.md")
 REQUIRED_SECTIONS = (
     "What this role owns",
     "How the role works",
@@ -59,7 +61,7 @@ def checklist_count(lines):
     return sum(1 for line in lines if re.match(r"^\s*[-*]\s*\[[ xX]\]", line))
 
 
-def check_role(path, role_dir):
+def check_role(path, role_dir, dept, roles):
     """Return a list of failure strings (empty when the role file is good)."""
     errors = []
     with open(path, encoding="utf-8") as handle:
@@ -80,6 +82,30 @@ def check_role(path, role_dir):
             % (len(description), MAX_DESCRIPTION)
         )
 
+    reports_to = fields.get("reports-to", "")
+    if reports_to and reports_to.lower() != REPORTS_TO_OWNER and reports_to.lower() not in roles:
+        errors.append("reports-to '%s' is not a role" % reports_to)
+    hires = fields.get("hires", "")
+    if hires and hires not in HIRES_ANY:
+        for name in [n.strip().lower() for n in hires.split(",") if n.strip()]:
+            if name not in roles:
+                errors.append("hires '%s' is not a role" % name)
+
+    line = re.search(
+        r"^\*Department: ([a-z0-9-]+) · role file: `agents/([a-z0-9-]+)/([a-z0-9-]+)/SKILL\.md`\*$",
+        body, re.M)
+    if line is None:
+        errors.append("missing the '*Department: <dept> · role file: `agents/<dept>/<role>/SKILL.md`*' line")
+    elif (line.group(1), line.group(2), line.group(3)) != (dept, dept, role_dir):
+        errors.append(
+            "the department line says %s/%s/%s, the file is %s/%s"
+            % (line.group(1), line.group(2), line.group(3), dept, role_dir)
+        )
+    if not re.search(r"^Reports to: %s$" % re.escape(reports_to), body, re.M):
+        errors.append("body: no 'Reports to: %s' line" % reports_to)
+    if "docs/report-template.md" not in body:
+        errors.append("body: never names docs/report-template.md")
+
     found = sections(body)
     for name in REQUIRED_SECTIONS:
         if name not in found:
@@ -96,7 +122,7 @@ def check_role(path, role_dir):
 
 
 def role_paths():
-    """Yield (path, role_dir) for every agents/<dept>/<role>/SKILL.md, sorted."""
+    """Yield (path, role_dir, dept) for every agents/<dept>/<role>/SKILL.md, sorted."""
     if not os.path.isdir(AGENTS):
         return
     for dept in sorted(os.listdir(AGENTS)):
@@ -106,15 +132,17 @@ def role_paths():
         for role in sorted(os.listdir(dept_dir)):
             path = os.path.join(dept_dir, role, "SKILL.md")
             if os.path.isfile(path):
-                yield path, role
+                yield path, role, dept
 
 
 def main():
     failures = 0
     checked = 0
-    for path, role in role_paths():
+    entries = list(role_paths())
+    roles = {role.lower() for _, role, _ in entries}
+    for path, role, dept in entries:
         checked += 1
-        errors = check_role(path, role)
+        errors = check_role(path, role, dept, roles)
         rel = os.path.relpath(path, ROOT).replace(os.sep, "/")
         if errors:
             failures += 1
