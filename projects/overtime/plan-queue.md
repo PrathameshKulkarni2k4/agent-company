@@ -231,7 +231,7 @@ inside the budget: under 120 draw calls and about 20k triangles a floor, 16.6 ms
 
 ### Part 2 — the second building's look
 
-- [ ] **R9 The Annexe's prop kit** — check: `npm run build && NODE_OPTIONS="--disable-wasm-trap-handler --max-old-space-size=1400" npx vitest run --no-file-parallelism tests/props.test.js tests/dressing.test.js` · files: src/world/Kit.js, src/world/Props.js, tests/props.test.js
+- [x] **R9 The Annexe's prop kit** — check: `npm run build && NODE_OPTIONS="--disable-wasm-trap-handler --max-old-space-size=1400" npx vitest run --no-file-parallelism tests/props.test.js tests/dressing.test.js` · files: src/world/Kit.js, src/world/Props.js, tests/props.test.js · done: tests 49/49 (check), suite 102/102, build ok · commit: e53fdaf
       beds, a drug trolley, a gurney, an IV stand, a ward curtain: five or six cheap props in `Kit.js` (one instanced mesh each), used by the night-2 dressing. Today the ward is dressed with office furniture.
 
 - [ ] **R10 The office's small things** — check: `npm run build && NODE_OPTIONS="--disable-wasm-trap-handler --max-old-space-size=1400" npx vitest run --no-file-parallelism tests/props.test.js tests/office-look.test.js` · files: src/world/Kit.js, src/world/Props.js, tests/props.test.js
