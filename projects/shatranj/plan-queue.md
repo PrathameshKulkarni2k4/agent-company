@@ -87,8 +87,11 @@ the lock. When two agents push at once the second does `git pull --rebase` and p
 - [x] **A12 QA gate and v1 tag** — check: `npm test && npm run build` · files: README.md, CHANGELOG.md, package.json, tests/ · done: 211 tests, build 318.36 kB (101.82 kB gzip), Chromium/Firefox/WebKit smoke pass, Opera Game reviewed (88.1% / 83.9%), v1.0.0 tagged · commit: 655d18a
       Smoke-test the built site in Chromium, Firefox and WebKit, review one real game end to end, bump to 1.0.0, write the v1 README and a CHANGELOG, push main, tag v1.0.0.
 
-- [~] **A13 Mate score is a win** — check: `npm test && npm run build` · files: src/lib/review.ts, tests/review.test.ts, src/lib/pgnExport.ts, tests/pgnExport.test.ts · claimed: chain 2027-01-02T17:19Z · branch: item/a13
+- [x] **A13 Mate score is a win** — check: `npm test && npm run build` · files: src/lib/review.ts, tests/review.test.ts, src/lib/pgnExport.ts, tests/pgnExport.test.ts · done: 219 tests, build 318.63 kB (101.91 kB gzip), Opera Game Rd8# now best, White accuracy 93.5% · commit: 63debbe
       The mating move is scored as a blunder: the engine reports `mate 0` for the checkmated position, and winPercent() only treats a non-zero mate as decisive, so the win% drops to 50% after the move that ends the game. Treat a mate score for the side that just moved as a win (mate 0 included) and give the mating move a decisive eval comment in the exported PGN.
+
+- [~] **A14 The eval bar at checkmate** — check: `npm test && npm run build` · files: src/lib/analysis.ts, tests/analysis.test.ts · claimed: chain 2027-01-02T17:25Z · branch: item/a14
+      After A13 the review is right, but the live eval bar still shows 50% and "M0" on a checkmated position: scoreToWhiteShare() and formatEval() in src/lib/analysis.ts read mate 0 as a draw. Show a mate for the side that delivered it (100% / "M1" or "#") there too, and update tests/analysis.test.ts.
 
 ## After v1
 
