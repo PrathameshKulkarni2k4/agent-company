@@ -166,6 +166,21 @@ the lock. When two agents push at once the second does `git pull --rebase` and p
 - [x] **A43 Say when a game is Chess960** — check: `npm test && npm run build` · files: src/lib/pgn.ts, tests/pgn.test.ts, src/i18n/en.ts · done: tests 508/508, build 341.01 kB (109.41 kB gzip); Chess960 detected by Variant header or castling field, says so before the illegal-move path · commit: cbd63ef
       The owner's own chess.com game was a Chess960 game ([Variant "Chess960"], [FEN "bbrnkqnr/pppppppp/8/8/8/8/PPPPPPPP/BBRNKQNR w HChc - 0 1"]) and the site only said it could not be read: chess.js refuses a FEN whose castling field is not KQkq. Detect the variant (a Variant header, or a castling field that is not KQkq/-) and say plainly that Chess960 is not supported yet. Full Chess960 support would be its own, much bigger item (chess.js cannot play it).
 
+## Repo hygiene and the next features (from the external review, 3 January)
+
+- [ ] **A44 A GitHub Release from the v1.0.0 tag, and the repo topics** — check: `gh release view v1.0.0 --repo PrathameshKulkarni2k4/shatranj && gh api repos/PrathameshKulkarni2k4/shatranj/topics` · files: CHANGELOG.md
+      v1.0.0 is tagged but there is no Release, so the sidebar counter is empty: create the Release from the tag with the CHANGELOG's v1 lines as the notes. Add the topics chess, stockfish, webassembly, react, typescript, pgn, chessground, chess-analysis.
+- [ ] **A45 CONTRIBUTING.md and issue templates** — check: `npm test && npm run build` · files: CONTRIBUTING.md, .github/ISSUE_TEMPLATE/
+      A short CONTRIBUTING (how to run, test and build; the GPL-3.0-or-later licence; what a good PR looks like) and two templates under .github/ISSUE_TEMPLATE/: bug report and feature request.
+- [ ] **A46 Screenshots in the README and a social preview** — check: `npm test && npm run build` · files: README.md, docs/screenshots/
+      A real screenshot at the top of the README: the board with the eval bar, the best-move arrow and the Review tab's badges. Plus a 1280x640 social preview image under docs/screenshots/social.png — upload it in the repo settings by hand, the API cannot.
+- [ ] **A47 Offline: a service worker and a manifest** — check: `npm test && npm run build` · files: vite.config.ts, index.html, public/, package.json
+      The app is 100% client-side, so a service worker caching the shell, the engine wasm and the hashed assets makes it work with no network at all. Cache-bust on each deploy (the hashed names make it easy); add a web manifest so it can be installed.
+- [ ] **A48 Opening name and ECO code** — check: `npm test && npm run build` · files: src/lib/opening.ts, tests/opening.test.ts, src/components/OpeningLine.tsx, src/i18n/en.ts
+      lichess's chess-openings list (CC0) as the data: the opening name and ECO code for the moves played, shown above the move list and in the review; "out of book" after the last book move.
+- [ ] **A49 The evaluation graph** — check: `npm test && npm run build` · files: src/components/EvalGraph.tsx, src/components/ReviewPanel.tsx, src/styles.css, src/i18n/en.ts
+      A sparkline of the evaluation over the whole game in the Review tab (the win% per position the review already computes), with the critical moments marked; clicking a point jumps to that move.
+
 ## After v1
 
 Playing against the engine · accounts and saved games (Supabase) · puzzles from lichess's CC0
