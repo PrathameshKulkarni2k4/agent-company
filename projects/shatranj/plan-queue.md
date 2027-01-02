@@ -160,10 +160,10 @@ the lock. When two agents push at once the second does `git pull --rebase` and p
 - [ ] **A41 Wire A37's deep extension into the app** — check: `npm test && npm run build` · files: src/App.tsx, tests/app.test.ts
       A37 raised the base depth to 13 (live), but its adaptive half is inert: reviewParsedGame only re-searches a move in doubt to depth 22 when options.evaluateDeep is passed, and App.tsx does not pass it. Add evaluateDeep: (fen) => engine.analyseForReview(fen, reviewSearchAt(REVIEW_EXTENSION.depth)) (see A37's report) and confirm on a game with a mistake that the move gets the deeper score.
 
-- [~] **A42 Say which move is illegal** — check: `npm test && npm run build` · files: src/lib/pgn.ts, tests/pgn.test.ts, src/i18n/en.ts · claimed: chain 2027-01-02T18:47Z · branch: item/a42
+- [x] **A42 Say which move is illegal** — check: `npm test && npm run build` · files: src/lib/pgn.ts, tests/pgn.test.ts, src/i18n/en.ts · done: tests 492/492, build 340.32 kB (109.18 kB gzip); says '2…Ne6 is not a legal move.' · commit: e71aacb
       A PGN with an impossible move (the owner pasted one: 1. Nf3 f6 2. b3 Ne6 ...) only says "That PGN could not be read." Say which move failed instead — the move number and the SAN, e.g. "2…Ne6 is not a legal move" — by replaying until the first illegal move and reporting it; keep the plain message for a file that is not a PGN at all.
 
-- [ ] **A43 Say when a game is Chess960** — check: `npm test && npm run build` · files: src/lib/pgn.ts, tests/pgn.test.ts, src/i18n/en.ts
+- [~] **A43 Say when a game is Chess960** — check: `npm test && npm run build` · files: src/lib/pgn.ts, tests/pgn.test.ts, src/i18n/en.ts · claimed: chain 2027-01-02T18:51Z · branch: item/a43
       The owner's own chess.com game was a Chess960 game ([Variant "Chess960"], [FEN "bbrnkqnr/pppppppp/8/8/8/8/PPPPPPPP/BBRNKQNR w HChc - 0 1"]) and the site only said it could not be read: chess.js refuses a FEN whose castling field is not KQkq. Detect the variant (a Variant header, or a castling field that is not KQkq/-) and say plainly that Chess960 is not supported yet. Full Chess960 support would be its own, much bigger item (chess.js cannot play it).
 
 ## After v1
