@@ -30,7 +30,7 @@ FIELDS = ("check", "files", "needs", "claimed", "branch", "attempts", "done", "c
 STALE_MINUTES = 120
 MAX_ATTEMPTS = 2
 ITEM_RE = re.compile(
-    r"^- \[(?P<mark>[ xX~!])\] \*\*(?P<id>[A-Za-z0-9]+)\s+(?P<title>[^*]+?)\*\*\s*(?:%s\s*(?P<fields>.*))?$" % EM
+    r"^- \[(?P<mark>[ xX~!])\] \*\*(?P<id>[A-Za-z0-9][A-Za-z0-9.]*)\s+(?P<title>[^*]+?)\*\*\s*(?:%s\s*(?P<fields>.*))?$" % EM
 )
 
 
@@ -114,23 +114,19 @@ class Queue:
         self._parse()
 
     def _parse(self):
-        start = None
+        """Items are every '- [ ]' / '- [x]' / '- [~]' / '- [!]' line in the file, whatever section
+        it sits under (a queue groups its items by theme). Fenced code blocks are skipped."""
+        fenced = False
         for index, line in enumerate(self.lines):
-            if not line.startswith("## "):
+            if line.lstrip().startswith("```"):
+                fenced = not fenced
                 continue
-            name = line[3:].strip().lower()
-            if name == "the queue" and start is None:
-                start = index + 1
-            elif name.startswith("the build environment"):
+            if fenced:
+                continue
+            if line.startswith("## ") and line[3:].strip().lower().startswith("the build environment"):
                 self.build_heading = index
-        self.queue_heading = start
-        if start is None:
-            return
-        index = start
-        while index < len(self.lines):
-            line = self.lines[index]
-            if line.startswith("## "):
-                break
+            if line.startswith("## ") and line[3:].strip().lower() == "the queue":
+                self.queue_heading = index
             if line.startswith("- ["):
                 match = ITEM_RE.match(line)
                 if not match:
@@ -149,13 +145,10 @@ class Queue:
                             "errors": errors,
                         }
                     )
-            index += 1
 
     def check(self, now=None):
         errors, warnings = [], []
         now = now or datetime.now(timezone.utc)
-        if self.queue_heading is None:
-            errors.append("no '## The queue' section")
         if self.build_heading is None:
             errors.append("no '## The build environment' section")
         seen = {}
