@@ -213,7 +213,7 @@ WCAG 2.2 AA is the floor for every item here.
 
 - [x] **Q20 The nav lens follows the finger, and the pill is bigger.** — done: iOS 26 tab bar behaviour: press anywhere on the pill and drag across — the lens tracks the finger and the tab it is lifted over is the one selected (a tap still goes through the cell's clickable). Implemented in `FloatingNavPill` (ui/Design.kt): `dragIndex` state, the lens target is `cells[dragIndex ?: selectedIndex]`, a 90 ms tween while dragging and the spring only on landing, a haptic per cell change, `change.consume()` so the page does not scroll under the drag. The capsule is bigger: cell padding 18×10 → 22×14 dp (pill ~55 dp tall), `Type.nav` 12 → 13 sp / 18 sp line height.
 
-- [ ] **Q21 Apply the information architecture** — check: `.agent/verify.sh` · files: app/src/main/java/ai/ekagra/app/ui/, docs/ui-information-architecture.md
+- [x] **Q21 Apply the information architecture** — check: `.agent/verify.sh` · files: app/src/main/java/ai/ekagra/app/ui/, docs/ui-information-architecture.md
       (docs/ui-information-architecture.md). The audit's moves: Blocked apps from Blocking → Setup row 2 (it is the second thing a new user must do); Binge guard Commitment → Blocking; Accountability merged into the Strict mode screen as a section (it is a dead end unless a lock is running); remove the "Your week" row from Settings (it duplicates the Week tab); shrink the Payments & UPI card in Setup to one line + the button and move the long text into the Permissions screen. Principles and the reasoning per feature are in the doc.
 
 
