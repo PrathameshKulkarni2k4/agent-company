@@ -110,8 +110,12 @@ the lock. When two agents push at once the second does `git pull --rebase` and p
       current with replaceState. 179 tests, build 312.44 kB (100.12 kB gzip). Measured: a
       shared link loads at its ply, ArrowRight rewrites the hash without growing history, a
       reviewed game downloads with `[%eval 0.28]` / `[%eval #1]` and accuracy headers.
-- [ ] **A10 i18n scaffold** — every UI string in one table, English only for now, no hardcoded
-      text left in a component.
+- [x] **A10 i18n scaffold** — DONE: `src/i18n/en.ts` (73 keys), `src/i18n/index.ts` (t, setLanguage,
+      getLanguage, tableKeys), every literal in App.tsx, the six components and the lib
+      modules that produce text now goes through t(); rendered HTML diffed identical to the
+      previous commit. `tests/i18n.test.ts` (15 tests, incl. no key unused, no English text
+      node left in a .tsx). 194 tests, build 315.89 kB (101.23 kB gzip). index.html title and
+      meta description stay static English.
 - [ ] **A11 Mobile, keyboard, accessibility** — touch drag works, full keyboard navigation,
       Lighthouse 90+, no overflow at 375 px.
 - [ ] **A12 QA gate and v1 tag** — three browsers, suite green, one real game reviewed end to
