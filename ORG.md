@@ -24,6 +24,8 @@ Generated from the role files by `tools/org.py`. Do not edit by hand: run
 | Level Designer | [`agents/design/level-designer/SKILL.md`](agents/design/level-designer/SKILL.md) | The layout files: the string map and the waypoint list. |
 | Researcher | [`agents/design/researcher/SKILL.md`](agents/design/researcher/SKILL.md) | The reference list: the games, films and places worth studying, and what to take from each. |
 | Product Designer | [`agents/design/product-designer/SKILL.md`](agents/design/product-designer/SKILL.md) | The user flow for each task: the steps, the screens, the way back. |
+| Motion Designer | [`agents/design/motion-designer/SKILL.md`](agents/design/motion-designer/SKILL.md) | The motion vocabulary: two or three springs, named for what they do (react, glide, settle). |
+| UX Researcher | [`agents/design/ux-researcher/SKILL.md`](agents/design/ux-researcher/SKILL.md) | The information architecture: where every feature lives, and the reason it is there. |
 
 ## Engineering
 
@@ -67,6 +69,7 @@ Generated from the role files by `tools/org.py`. Do not edit by hand: run
 | Role | File | What it owns |
 |---|---|---|
 | Technical Writer | [`agents/writing/technical-writer/SKILL.md`](agents/writing/technical-writer/SKILL.md) | The design documents and their consistency. |
+| UX Writer | [`agents/writing/ux-writer/SKILL.md`](agents/writing/ux-writer/SKILL.md) | Every string the user reads: titles, buttons, errors, empty states, permission reasons. |
 
 ## Adding a department or a role
 
