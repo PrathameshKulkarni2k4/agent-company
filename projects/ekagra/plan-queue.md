@@ -217,6 +217,33 @@ WCAG 2.2 AA is the floor for every item here.
       (docs/ui-information-architecture.md). The audit's moves: Blocked apps from Blocking → Setup row 2 (it is the second thing a new user must do); Binge guard Commitment → Blocking; Accountability merged into the Strict mode screen as a section (it is a dead end unless a lock is running); remove the "Your week" row from Settings (it duplicates the Week tab); shrink the Payments & UPI card in Setup to one line + the button and move the long text into the Permissions screen. Principles and the reasoning per feature are in the doc.
 
 
+- [x] **Q22 Navigation fixes and a smoother, bigger nav pill.** — done in 0.34.0.
+      Screen changes now run through `ScreenTransition` (fade + slide; cross-fade under reduce
+      motion) instead of a hard cut; `screen` is `rememberSaveable`, so a rotation or process
+      death no longer throws you back to Home; `android:enableOnBackInvokedCallback="true"`
+      turns on predictive back. The lens is driven by ONE float — the fractional cell index —
+      interpolated between the neighbouring cell rects (left and width together, through the
+      gap), so it glides continuously and a re-targeted spring keeps its velocity; drag still
+      tracks the finger. The capsule is bigger again: cell padding 22×14 → 26×16 dp, `Type.nav`
+      13 → 14 sp / 19 sp.
+- [ ] **Q23 Accessibility audit (role: accessibility-reviewer).** A TalkBack pass over every
+      screen: reading order, every icon-only control labelled, the timer ring announced once,
+      the drag-to-select nav pill reachable and operable with a screen reader (custom action
+      per tab), touch targets ≥ 48 dp, contrast re-checked on the light theme, reduce motion
+      and reduce transparency verified end to end.
+- [ ] **Q24 UX writing pass (role: ux-writer).** Every string read once: button labels are
+      verb phrases, errors say what happened and what to do next, empty states say what is
+      missing and how to get it, permission reasons are one line each, the same idea has the
+      same word everywhere. Before/after table in docs/design/copy.md.
+- [ ] **Q25 Motion system (role: motion-designer).** docs/design/motion.md: the three springs
+      with their numbers, a table of every animation with its reduce-motion fallback; the
+      timer-ring shared element between Home and the completion state; the haptics map; the
+      lens spring tuned against a real drag.
+- [ ] **Q26 UX research pass (role: ux-researcher).** A heuristic evaluation of every screen
+      against the principles in docs/ui-information-architecture.md, and the first-run
+      redesign: auto-pick the distracting apps from usage stats, one default session, guided
+      permissions.
+
 ## Blocked on the owner
 
 - [!] **B1 Look at the glass on a real phone.** — blocked: the owner — this item needs the owner's hands
