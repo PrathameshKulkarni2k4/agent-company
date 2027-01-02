@@ -113,7 +113,7 @@ the lock. When two agents push at once the second does `git pull --rebase` and p
       A script that serves the built site, runs a set of real games through the review in headless Chromium and asserts the invariants: one label per move, accuracies 0-100, no NaN, critical moments only mistake or blunder, the same game twice gives the same numbers, a mating move is never a blunder. Run it in CI on every push.
 - [x] **A23 PGN edge cases** — check: `npm test && npm run build` · files: src/lib/pgn.ts, tests/pgn.test.ts · done: tests 319/319, build 322.86 kB (103.23 kB gzip); FEN header game replays from its FEN · commit: 90a842f
       PGNs with comments, variations, NAGs, a [FEN] header (a game from a position), a game with no moves, and a 200-move game: parse and review without error; a bad one still shows the plain message.
-- [~] **A24 Cross-check three games against lichess** — check: `npm test && npm run build` · files: scripts/lichess-check.mjs, docs/review-method.md · claimed: chain 2027-01-02T17:49Z · branch: item/a24
+- [x] **A24 Cross-check three games against lichess** — check: `npm test && npm run build` · files: scripts/lichess-check.mjs, docs/review-method.md · done: tests 389/389, build 324.14 kB; 11 lichess cloud-eval positions compared, docs/review-method.md · commit: 7f40b87
       Compare our review numbers for three public games against lichess's own analysis of the same games (its API is free), record the differences in docs/review-method.md, and fix what is plainly wrong. If the sandbox cannot reach lichess.org, say so and stop — do not fake a comparison.
 
 - [x] **A25 A FEN game with Black to move is reviewed with the sides swapped** — check: `npm test && npm run build` · files: src/lib/gameReview.ts, src/lib/review.ts, tests/gameReview.test.ts, tests/review.test.ts · done: tests 389/389, build 324.14 kB (103.63 kB gzip); Rxb4 blunder for Black, Rd8# best for White · commit: f14ef4b
@@ -144,6 +144,9 @@ the lock. When two agents push at once the second does `git pull --rebase` and p
       Under 720 px the board fills the width with the stepper under it, the panel below, and a sticky Review game button; no horizontal scroll.
 - [ ] **A36 The finishing words** — check: `npm test && npm run build` · files: src/i18n/en.ts, index.html, README.md
       A microcopy pass over every string, the page title and description, a favicon, and a footer with the licence and the source link.
+
+- [ ] **A37 Depth 12 is too shallow for tactics** — check: `npm test && npm run build` · files: src/lib/engine.ts, src/lib/gameReview.ts, tests/gameReview.test.ts
+      A24's lichess cross-check found two moves labelled wrong at the review's depth 12: Opera Game 15.Bxd7+ called a mistake (at depth 22 it is best, drop ~0) and Kasparov-Topalov 34.Qa1+ called a blunder (at depth 22 White is +3.66, best). Raise the review depth (or extend the search when the best move and the played move differ sharply) and re-measure against the same 11 lichess positions: the sign must agree on all of them, or say what still does not.
 
 ## After v1
 
