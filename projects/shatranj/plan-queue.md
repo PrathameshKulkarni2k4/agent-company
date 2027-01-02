@@ -140,7 +140,7 @@ the lock. When two agents push at once the second does `git pull --rebase` and p
       A wider bar with the number beside it (M3 for mate), the engine line cut to one honest sentence, and "analysing…" as a quiet indicator instead of text noise.
 - [x] **A34 A move list that is easy to read** — check: `npm test && npm run build` · files: src/components/MoveList.tsx, src/styles.css · done: tests 482/482; one row per move pair, label colours, current move scrolled into view · commit: c858a0e
       One row per move pair (1. e4 e5), a coloured dot or symbol per label, the current move highlighted and scrolled into view, click and keyboard both work.
-- [~] **A35 Mobile: the board first** — check: `npm test && npm run build` · files: src/App.tsx, src/styles.css · claimed: chain 2027-01-02T19:00Z · branch: item/a35
+- [x] **A35 Mobile: the board first** — check: `npm test && npm run build` · files: src/App.tsx, src/styles.css · done: tests 513/513, build 342.08 kB (109.69 kB gzip); mobile board-first with a Review dock, no horizontal scroll at 375 · commit: 416414a
       Under 720 px the board fills the width with the stepper under it, the panel below, and a sticky Review game button; no horizontal scroll.
 - [x] **A36 The finishing words** — check: `npm test && npm run build` · files: src/i18n/en.ts, index.html, README.md · done: tests 482/482, build 338.44 kB; microcopy pass, favicon, footer with licence and credits · commit: c8f6a9e
       A microcopy pass over every string, the page title and description, a favicon, and a footer with the licence and the source link.
@@ -168,15 +168,15 @@ the lock. When two agents push at once the second does `git pull --rebase` and p
 
 ## Repo hygiene and the next features (from the external review, 3 January)
 
-- [ ] **A44 A GitHub Release from the v1.0.0 tag, and the repo topics** — check: `gh release view v1.0.0 --repo PrathameshKulkarni2k4/shatranj && gh api repos/PrathameshKulkarni2k4/shatranj/topics` · files: CHANGELOG.md
+- [~] **A44 A GitHub Release from the v1.0.0 tag, and the repo topics** — check: `gh release view v1.0.0 --repo PrathameshKulkarni2k4/shatranj && gh api repos/PrathameshKulkarni2k4/shatranj/topics` · files: CHANGELOG.md · claimed: chain 2027-01-02T19:06Z · branch: item/a44
       v1.0.0 is tagged but there is no Release, so the sidebar counter is empty: create the Release from the tag with the CHANGELOG's v1 lines as the notes. Add the topics chess, stockfish, webassembly, react, typescript, pgn, chessground, chess-analysis.
-- [ ] **A45 CONTRIBUTING.md and issue templates** — check: `npm test && npm run build` · files: CONTRIBUTING.md, .github/ISSUE_TEMPLATE/
+- [~] **A45 CONTRIBUTING.md and issue templates** — check: `npm test && npm run build` · files: CONTRIBUTING.md, .github/ISSUE_TEMPLATE/ · claimed: chain 2027-01-02T19:06Z · branch: item/a45
       A short CONTRIBUTING (how to run, test and build; the GPL-3.0-or-later licence; what a good PR looks like) and two templates under .github/ISSUE_TEMPLATE/: bug report and feature request.
-- [ ] **A46 Screenshots in the README and a social preview** — check: `npm test && npm run build` · files: README.md, docs/screenshots/
+- [~] **A46 Screenshots in the README and a social preview** — check: `npm test && npm run build` · files: README.md, docs/screenshots/ · claimed: chain 2027-01-02T19:06Z · branch: item/a46
       A real screenshot at the top of the README: the board with the eval bar, the best-move arrow and the Review tab's badges. Plus a 1280x640 social preview image under docs/screenshots/social.png — upload it in the repo settings by hand, the API cannot.
-- [ ] **A47 Offline: a service worker and a manifest** — check: `npm test && npm run build` · files: vite.config.ts, index.html, public/, package.json
+- [~] **A47 Offline: a service worker and a manifest** — check: `npm test && npm run build` · files: vite.config.ts, index.html, public/, package.json · claimed: chain 2027-01-02T19:06Z · branch: item/a47
       The app is 100% client-side, so a service worker caching the shell, the engine wasm and the hashed assets makes it work with no network at all. Cache-bust on each deploy (the hashed names make it easy); add a web manifest so it can be installed.
-- [ ] **A48 Opening name and ECO code** — check: `npm test && npm run build` · files: src/lib/opening.ts, tests/opening.test.ts, src/components/OpeningLine.tsx, src/i18n/en.ts
+- [~] **A48 Opening name and ECO code** — check: `npm test && npm run build` · files: src/lib/opening.ts, tests/opening.test.ts, src/components/OpeningLine.tsx, src/i18n/en.ts · claimed: chain 2027-01-02T19:06Z · branch: item/a48
       lichess's chess-openings list (CC0) as the data: the opening name and ECO code for the moves played, shown above the move list and in the review; "out of book" after the last book move.
 - [ ] **A49 The evaluation graph** — check: `npm test && npm run build` · files: src/components/EvalGraph.tsx, src/components/ReviewPanel.tsx, src/styles.css, src/i18n/en.ts
       A sparkline of the evaluation over the whole game in the Review tab (the win% per position the review already computes), with the critical moments marked; clicking a point jumps to that move.
