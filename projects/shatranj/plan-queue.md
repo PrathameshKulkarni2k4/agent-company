@@ -151,19 +151,19 @@ the lock. When two agents push at once the second does `git pull --rebase` and p
 - [x] **A38 Style the review card with the new tokens** — check: `npm test && npm run build` · files: src/components/ReviewPanel.css, src/components/ReviewPanel.tsx · done: tests 436/436, build 327.40 kB; review card bars, chips and eval line styled from the A29 tokens, 0 contrast failures · commit: 784b8d6
       A32 added .accBar, .accBarFill, .chips, .chip, .chipName, .chipCount, .critMeta and .critEval to the review panel but the CSS for them never landed, so the accuracy bars render at zero height and the chips fall back to plain text. Style them from the token block in src/styles.css (A29), in the same component CSS file.
 
-- [~] **A39 Wire A27's alternatives search into the app** — check: `npm test && npm run build` · files: src/App.tsx, tests/app.test.ts · claimed: chain 2027-01-02T18:39Z · branch: item/a39
+- [x] **A39 Wire A27's alternatives search into the app** — check: `npm test && npm run build` · files: src/App.tsx, tests/app.test.ts · done: tests 508/508, build 341.01 kB; alternatives search wired into the review run · commit: 6130284
       A27's alternatives search is inert: it only runs when reviewParsedGame is given an AlternativesEvaluator, and the production caller in App.tsx does not pass one. Add the fifth argument { evaluateAlternatives: (fen, multipv) => engine.analyseAlternativesForReview(fen, multipv).then((r) => r.lines) } and confirm on a game with a blunder that the label changes.
 
 - [x] **A40 A shorter share link** — check: `npm test && npm run build` · files: src/lib/share.ts, tests/share.test.ts · done: tests 465/465, build 335.31 kB (107.34 kB gzip); Opera Game link 288 -> 42 chars, 100-move game 170 · commit: af9a572
       The hash carries the whole PGN, base64url'd: a 100-move game is about 800 characters. Encode the moves compactly instead (an index into the legal-move list per half-move, headers optional) and keep the current #pgn= links decodable. Target: a 100-move game under 250 characters.
 
-- [ ] **A41 Wire A37's deep extension into the app** — check: `npm test && npm run build` · files: src/App.tsx, tests/app.test.ts
+- [~] **A41 Wire A37's deep extension into the app** — check: `npm test && npm run build` · files: src/App.tsx, tests/app.test.ts · claimed: chain 2027-01-02T18:55Z · branch: item/a41
       A37 raised the base depth to 13 (live), but its adaptive half is inert: reviewParsedGame only re-searches a move in doubt to depth 22 when options.evaluateDeep is passed, and App.tsx does not pass it. Add evaluateDeep: (fen) => engine.analyseForReview(fen, reviewSearchAt(REVIEW_EXTENSION.depth)) (see A37's report) and confirm on a game with a mistake that the move gets the deeper score.
 
 - [x] **A42 Say which move is illegal** — check: `npm test && npm run build` · files: src/lib/pgn.ts, tests/pgn.test.ts, src/i18n/en.ts · done: tests 492/492, build 340.32 kB (109.18 kB gzip); says '2…Ne6 is not a legal move.' · commit: e71aacb
       A PGN with an impossible move (the owner pasted one: 1. Nf3 f6 2. b3 Ne6 ...) only says "That PGN could not be read." Say which move failed instead — the move number and the SAN, e.g. "2…Ne6 is not a legal move" — by replaying until the first illegal move and reporting it; keep the plain message for a file that is not a PGN at all.
 
-- [~] **A43 Say when a game is Chess960** — check: `npm test && npm run build` · files: src/lib/pgn.ts, tests/pgn.test.ts, src/i18n/en.ts · claimed: chain 2027-01-02T18:51Z · branch: item/a43
+- [x] **A43 Say when a game is Chess960** — check: `npm test && npm run build` · files: src/lib/pgn.ts, tests/pgn.test.ts, src/i18n/en.ts · done: tests 508/508, build 341.01 kB (109.41 kB gzip); Chess960 detected by Variant header or castling field, says so before the illegal-move path · commit: cbd63ef
       The owner's own chess.com game was a Chess960 game ([Variant "Chess960"], [FEN "bbrnkqnr/pppppppp/8/8/8/8/PPPPPPPP/BBRNKQNR w HChc - 0 1"]) and the site only said it could not be read: chess.js refuses a FEN whose castling field is not KQkq. Detect the variant (a Variant header, or a castling field that is not KQkq/-) and say plainly that Chess960 is not supported yet. Full Chess960 support would be its own, much bigger item (chess.js cannot play it).
 
 ## After v1
