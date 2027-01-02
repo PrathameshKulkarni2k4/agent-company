@@ -104,8 +104,12 @@ the lock. When two agents push at once the second does `git pull --rebase` and p
       state. 138 tests, build 308.14 kB (98.39 kB gzip). Measured: the bar advanced through 35
       values over a 60-move game, 3.93 s total, cancel cleared the UI in 65 ms and the page
       kept working.
-- [ ] **A9 Share link and export** — position kept in the URL hash so a link reopens the same
-      review; PGN download with eval comments.
+- [x] **A9 Share link and export** — DONE: `src/lib/share.ts` (encodeShare/decodeShare, base64url
+      `#pgn=<b64url>&ply=N`, junk returns null), `src/lib/pgnExport.ts` (buildPgn, evalComment,
+      evalAfterEachMove, readPgnHeaders), Copy link and Download PGN buttons, the hash kept
+      current with replaceState. 179 tests, build 312.44 kB (100.12 kB gzip). Measured: a
+      shared link loads at its ply, ArrowRight rewrites the hash without growing history, a
+      reviewed game downloads with `[%eval 0.28]` / `[%eval #1]` and accuracy headers.
 - [ ] **A10 i18n scaffold** — every UI string in one table, English only for now, no hardcoded
       text left in a component.
 - [ ] **A11 Mobile, keyboard, accessibility** — touch drag works, full keyboard navigation,
