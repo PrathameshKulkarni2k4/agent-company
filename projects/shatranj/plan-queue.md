@@ -90,12 +90,12 @@ the lock. When two agents push at once the second does `git pull --rebase` and p
 - [x] **A13 Mate score is a win** — check: `npm test && npm run build` · files: src/lib/review.ts, tests/review.test.ts, src/lib/pgnExport.ts, tests/pgnExport.test.ts · done: 219 tests, build 318.63 kB (101.91 kB gzip), Opera Game Rd8# now best, White accuracy 93.5% · commit: 63debbe
       The mating move is scored as a blunder: the engine reports `mate 0` for the checkmated position, and winPercent() only treats a non-zero mate as decisive, so the win% drops to 50% after the move that ends the game. Treat a mate score for the side that just moved as a win (mate 0 included) and give the mating move a decisive eval comment in the exported PGN.
 
-- [~] **A14 The eval bar at checkmate** — check: `npm test && npm run build` · files: src/lib/analysis.ts, tests/analysis.test.ts · claimed: chain 2027-01-02T17:25Z · branch: item/a14
+- [x] **A14 The eval bar at checkmate** — check: `npm test && npm run build` · files: src/lib/analysis.ts, tests/analysis.test.ts · done: 222 tests, build 318.78 kB (101.94 kB gzip); mate 0 shows M1/-M1 and 100%/0% · commit: dd22642
       After A13 the review is right, but the live eval bar still shows 50% and "M0" on a checkmated position: scoreToWhiteShare() and formatEval() in src/lib/analysis.ts read mate 0 as a draw. Show a mate for the side that delivered it (100% / "M1" or "#") there too, and update tests/analysis.test.ts.
 
 ## The review, made rigid (before anything else)
 
-- [ ] **A15 The review is deterministic** — check: `npm test && npm run build` · files: src/lib/engine.ts, src/lib/gameReview.ts, tests/gameReview.test.ts
+- [~] **A15 The review is deterministic** — check: `npm test && npm run build` · files: src/lib/engine.ts, src/lib/gameReview.ts, tests/gameReview.test.ts · claimed: chain 2027-01-02T17:28Z · branch: item/a15
       Reviewing the same PGN twice must give the same labels, accuracies and evals: a fixed depth, one thread, a fixed hash, and no time-based limit anywhere in the review path. Pin it with a test, and diff two runs of the same game in the browser.
 - [ ] **A16 Best means the engine's move** — check: `npm test && npm run build` · files: src/lib/review.ts, src/lib/gameReview.ts, tests/review.test.ts
       A move is labelled best only when it is the engine's own top choice for that position, not merely when the win% drop is 2 or less. Pass the engine's best move into the review input and use it; a move that keeps the win% but is not the engine's pick is good, not best.
