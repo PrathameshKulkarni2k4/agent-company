@@ -74,12 +74,19 @@ the lock. When two agents push at once the second does `git pull --rebase` and p
       never throws), FEN box with Load FEN (Enter loads), flip board via chessground
       orientation, copy FEN / copy PGN with a short Copied note, `tests/fen.test.ts` (6 tests).
       Suite 15/15, build 291.39 kB (93.07 kB gzip), deploy green on 3225526.
-- [ ] **A4 Engine in a worker** — Stockfish 19 lite-single boots in a Web Worker, answers
-      `uci`, `position`, `go`; the page stays responsive and the boot time is measured.
+- [x] **A4 Engine in a worker** — DONE: `public/engine/stockfish-19-lite-single.js` + `.wasm`
+      (1.85 MB), `src/lib/engine.ts` (Engine.boot/analyse/stop/destroy + pure helpers
+      parseBestMove, parseInfo, formatScore, toWhitePerspective, turnFromFen, engineUrl),
+      `src/components/EngineStatus.tsx`, `tests/engine.test.ts` (23 tests). Boot measured
+      0.14-0.15 s in headless Chromium on localhost; depth 12 from the start position gives
+      bestmove e2e4, score cp 31, about 95 ms. Suite 67/67, build 296.79 kB (94.96 kB gzip),
+      commit 134122d.
 - [ ] **A5 Live analysis** — eval bar, best-move arrow, three lines; updates within a second
       of the move you click.
-- [ ] **A6 The scoring model** — centipawns to win%, accuracy % per side, every move labelled
-      best, good, inaccuracy, mistake or blunder.
+- [x] **A6 The scoring model** — DONE: `src/lib/review.ts` (winPercent on the lichess logistic
+      curve, classify by win% drop: best ≤ 2, inaccuracy ≥ 10, mistake ≥ 20, blunder ≥ 30,
+      moveAccuracy, reviewGame, winDrop), `tests/review.test.ts` (29 tests). Every number is
+      from the mover's point of view. Commit c510dc3.
 - [ ] **A7 The review screen** — both accuracy scores, per-move badges, a critical-moments
       list, click any move to jump to it.
 - [ ] **A8 Progress and cancel** — progress bar over the game; a 60-move review finishes under
