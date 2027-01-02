@@ -27,3 +27,6 @@ jobs:
             echo "--- $queue"
             python3 tools/queue.py "$queue" --check || exit 1
           done
+
+      - name: Check the queue mirrors against their sync stamps
+        run: python3 tools/sync_queue.py --check

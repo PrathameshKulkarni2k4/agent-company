@@ -16,5 +16,5 @@
 
 - [ ] **A1 <title>** — check: `<command>` · files: <path>, <path>
       <what it must do, in one or two lines>
-- [ ] **A2 <title>** — check: manual: <what to look at, with its number> · files: <path>
+- [ ] **A2 <title>** — check: manual: <what to look at, with its number> · files: <path> · needs: A1
       <what it must do>

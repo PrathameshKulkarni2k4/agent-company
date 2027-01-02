@@ -18,11 +18,11 @@ format below. The template is [projects/_template/plan-queue.md](../projects/_te
 ## The item
 
 ```markdown
-- [ ] **A7 The review screen** — check: `npm test && npm run build` · files: src/components/Review.tsx, src/App.tsx
+- [ ] **A7 The review screen** — check: `npm test && npm run build` · files: src/components/Review.tsx, src/App.tsx · needs: A6
       Both accuracy scores, per-move badges, a critical-moments list, click any move to jump to it.
-- [~] **A8 Progress and cancel** — check: `npm test && npm run build` · files: src/components/Progress.tsx, src/App.tsx · claimed: worker-3 2027-01-02T18:05Z
+- [~] **A8 Progress and cancel** — check: `npm test && npm run build` · files: src/components/Progress.tsx, src/App.tsx · claimed: worker-3 2027-01-02T18:05Z · branch: item/a8
       A progress bar over the game; a 60-move review finishes under 2 minutes.
-- [!] **A9 Share link** — blocked: the hash format needs the owner's answer on the last report's OPEN line
+- [!] **A9 Share link** — blocked: the hash format needs the owner's answer on the last report's OPEN line · attempts: 2
 - [x] **A6 The scoring model** — done: tests 29/29, build ok · commit: c510dc3
       src/lib/review.ts — winPercent, classify, moveAccuracy, reviewGame.
 ```
@@ -33,8 +33,11 @@ separated by ` · `:
 | Field | On | What it says |
 |---|---|---|
 | `check:` | every open or claimed item | the command that must exit 0, in backticks; or `manual:` and the thing to look at, with its number |
-| `files:` | every open or claimed item | the paths the item owns — this is the lock |
+| `files:` | every open or claimed item | the paths the item owns — this is the lock. A folder path ending in `/` covers every file under it |
+| `needs:` | an open item | the ids that must be `[x]` first: `needs: A6, A7` |
 | `claimed:` | a `[~]` item | `<worker> <UTC time>`: who holds it, since when |
+| `branch:` | a `[~]` item | the branch the work is on; the watchdog looks for commits there |
+| `attempts:` | a blocked or re-opened item | failed tries so far; the second one blocks it |
 | `done:` | a `[x]` item | the check's result: `tests 31/31, build ok` |
 | `commit:` | a `[x]` item | the sha the result is in |
 | `blocked:` | a `[!]` item | why it stopped, and who can clear it |
@@ -59,15 +62,19 @@ An item is never deleted and never renumbered. An item cut by the charter's cut 
 
 Two workers must never take the same item. The claim is the lock, and the claim is a commit.
 
-1. Take the first open item whose `files:` overlap no claimed item's `files:`:
-   `python3 tools/queue.py <queue> --next`.
-2. Claim it: `python3 tools/queue.py <queue> --claim A7 --worker <name>`. That sets `[~]` and writes
-   `claimed: <name> <time>`.
+1. Take the first claimable item — open, its `needs:` done, and its `files:` overlapping no claimed
+   item's `files:`: `python3 tools/queue.py <queue> --next`. `--next --all` lists every claimable item,
+   so two or three workers can start in one turn.
+2. Claim it: `python3 tools/queue.py <queue> --claim A7 --worker <name> [--branch fix/a7]`. That sets
+   `[~]` and writes `claimed: <name> <time>` and `branch:` (default `item/<id>`).
 3. Commit and push the claim before the first line of work. A claim that is not pushed is not a claim.
-4. Work on a branch, push it, and return the report.
+4. Work on the branch, push it, and return the report. A job that runs long is kept alive with
+   `--renew A7` (it bumps the claim time) or simply by pushing to the branch.
 
-`tools/queue.py --check` refuses two claims whose file lists overlap, and a claim on an item that is
-already held.
+`tools/queue.py --check` refuses two claims whose file lists overlap (a folder path counts for the
+files under it), a claim on an item that is already held, and a claim on an item whose `needs:` are not
+done. When two workers claim in the same minute, the queue file itself is the shared file: the second
+push does `git pull --rebase` and claims again.
 
 ## The chain: the loop runs on completion
 
@@ -79,6 +86,9 @@ it, merges it, ticks the box and starts the next item.**
    result and reads the diff. Its output is what goes into `done:`.
 3. Merge, then tick:
    `python3 tools/queue.py <queue> --done A7 --evidence "tests 31/31, build ok" --commit <sha>`.
+   `--run-check A7` runs the item's `check:` for you, prints its output and the `--done` line ready
+   with the current commit. A check that fails: `--fail A7 --reason "<the failing output>"` counts the
+   try and puts the item back to open; the second `--fail` blocks it.
 4. In the same turn, claim the next item and brief its worker.
 5. Report one line: what was done, what is next.
 
@@ -88,12 +98,13 @@ yourself without a second agent having run its check.
 ## The watchdog
 
 The watchdog is not the driver. It is a scheduled task (every two hours, `0 */2 * * *`, in the
-owner's timezone) that acts only when the chain has stalled. It reads the queue first, never the
-last commit alone.
+owner's timezone) that runs one command — `python3 tools/watchdog.py <queue> --apply` — and acts only
+when the chain has stalled. It reads the queue first, never the last commit alone: a claim is alive
+while its branch has a commit newer than the claim time.
 
 | The queue says | The watchdog does |
 |---|---|
-| a `[~]` claim older than 120 minutes, with no commit on its branch since the claim | release it (`--release`), back to `[ ]`, and say so in the commit |
+| a `[~]` claim older than 120 minutes, with no commit on its `branch:` since the claim | release it, back to `[ ]`, and say so in the commit |
 | no claim, and the newest commit on the default branch is older than 45 minutes | claim the first open item, start a worker, continue the chain |
 | every item is `[x]` or `[!]` | report to the owner, then delete its own schedule |
 | anything else | print one line and stop |
@@ -112,8 +123,8 @@ A commit that ticks nothing does not make the chain healthy.
 
 | What happened | The response |
 |---|---|
-| The check fails once | re-brief the worker once, with the failing output quoted |
-| The check fails twice | `[!] blocked:` with the output and the attempt count; only the owner clears it |
+| The check fails once | `--fail` with the output quoted: the item goes back to open, `attempts: 1` |
+| The check fails twice | `--fail` again: `[!] blocked:` with the output and `attempts: 2`; only the owner clears it (`--unblock`) |
 | The worker is silent | its claim goes stale; the watchdog releases it and the next worker takes it |
 | The item is bigger than its `files:` | the Producer splits it into two items with disjoint file lists |
 | The owner must decide | `[!] blocked:` with the question and its default; the rest of the queue keeps moving |
@@ -140,9 +151,35 @@ The facts that hold for every project run in Indus Cowork:
 - The sandbox cannot fetch `*.github.io`: check the live site with the browser tools.
 - A foreground command runs for at most 300 seconds; a longer one runs in the background.
 
+## The tools
+
+| Command | What it does |
+|---|---|
+| `queue.py <queue> --check` | CI: fails on a broken queue; prints the state of every item |
+| `queue.py <queue> --next [--all]` | the first claimable item, or every claimable item |
+| `queue.py <queue> --claim A11 --worker w3 [--branch fix/a11]` | claim it |
+| `queue.py <queue> --renew A11` | bump the claim time of a long job |
+| `queue.py <queue> --run-check A11 [--cwd DIR]` | run the item's check, print its output and the `--done` line |
+| `queue.py <queue> --done A11 --evidence "…" --commit <sha>` | tick it after the check passed |
+| `queue.py <queue> --fail A11 --reason "…"` | count a failed try; the second one blocks the item |
+| `queue.py <queue> --block A11 --reason "…"` / `--unblock A11` | block it / the owner clears it |
+| `queue.py <queue> --release A11` | free a claim |
+| `watchdog.py <queue> [--apply]` | one watchdog run: healthy, release, claim, or finished |
+| `sync_queue.py --project shatranj --from <path>` | copy the driving queue into the mirror and stamp its hash |
+| `sync_queue.py --check` | CI: a mirror edited after its sync fails |
+
+## Keeping the mirror honest
+
+The driving copy and the mirror are two files, so they can drift. `tools/sync_queue.py --project
+<name> --from <path to the driving docs/plan-queue.md>` copies the driving file into
+`projects/<name>/plan-queue.md` and writes `projects/<name>/queue-sync.json`: the source, the commit
+it came from and the sha256 of the text. CI runs `sync_queue.py --check` and fails when a mirror was
+edited after its sync. Never edit the mirror by hand — run the sync.
+
 ## The queue, checked
 
 `python3 tools/queue.py <queue> --check` runs in CI on every `projects/*/plan-queue.md`. It fails on
 a duplicate id, an open or claimed item with no `check:` or `files:`, two claims that share a file, a
-claim with no time, a done item with no evidence, a blocked item with no reason, and a queue with no
-`## The build environment` section. A done item with no `commit:` is a warning. `--next` prints the item a worker may take.
+claim with no time or no `branch:`, a `needs:` that names no item, a done item with no evidence, a
+blocked item with no reason, and a queue with no `## The build environment` section. A done item with
+no `commit:`, and an item waiting on a `needs:` that is not done, are warnings.
