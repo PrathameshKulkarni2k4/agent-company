@@ -172,7 +172,7 @@ the lock. When two agents push at once the second does `git pull --rebase` and p
       v1.0.0 is tagged but there is no Release, so the sidebar counter is empty: create the Release from the tag with the CHANGELOG's v1 lines as the notes. Add the topics chess, stockfish, webassembly, react, typescript, pgn, chessground, chess-analysis.
 - [x] **A45 CONTRIBUTING.md and issue templates** — check: `npm test && npm run build` · files: CONTRIBUTING.md, .github/ISSUE_TEMPLATE/ · done: tests 513/513, build 342.08 kB; CONTRIBUTING.md + bug_report / feature_request templates · commit: 84b54d6
       A short CONTRIBUTING (how to run, test and build; the GPL-3.0-or-later licence; what a good PR looks like) and two templates under .github/ISSUE_TEMPLATE/: bug report and feature request.
-- [~] **A46 Screenshots in the README and a social preview** — check: `npm test && npm run build` · files: README.md, docs/screenshots/ · claimed: chain 2027-01-02T19:06Z · branch: item/a46
+- [x] **A46 Screenshots in the README and a social preview** — check: `npm test && npm run build` · files: README.md, docs/screenshots/ · done: tests 527/527, build 492.23 kB; 4 screenshots in docs/screenshots, README images, 1280x640 social.png · commit: d260673
       A real screenshot at the top of the README: the board with the eval bar, the best-move arrow and the Review tab's badges. Plus a 1280x640 social preview image under docs/screenshots/social.png — upload it in the repo settings by hand, the API cannot.
 - [x] **A47 Offline: a service worker and a manifest** — check: `npm test && npm run build` · files: vite.config.ts, index.html, public/, package.json · done: tests 527/527, build 492.23 kB (159.05 kB gzip); service worker cache shatranj-<hash>, offline reload 0 server requests, engine runs offline · commit: 405ba0c
       The app is 100% client-side, so a service worker caching the shell, the engine wasm and the hashed assets makes it work with no network at all. Cache-bust on each deploy (the hashed names make it easy); add a web manifest so it can be installed.
@@ -180,6 +180,11 @@ the lock. When two agents push at once the second does `git pull --rebase` and p
       lichess's chess-openings list (CC0) as the data: the opening name and ECO code for the moves played, shown above the move list and in the review; "out of book" after the last book move.
 - [~] **A49 The evaluation graph** — check: `npm test && npm run build` · files: src/components/EvalGraph.tsx, src/components/ReviewPanel.tsx, src/styles.css, src/i18n/en.ts · claimed: chain 2027-01-02T19:16Z · branch: item/a49
       A sparkline of the evaluation over the whole game in the Review tab (the win% per position the review already computes), with the critical moments marked; clicking a point jumps to that move.
+
+- [ ] **A50 The depth line says "depth 0 of 13" on a game that ends in mate** — check: `npm test && npm run build` · files: src/lib/gameReview.ts, src/components/ReviewPanel.tsx, tests/gameReview.test.ts
+      lowestDepthReached counts the checkmated position, whose search reports depth 0, so every game ending in mate shows "Stockfish 19 · depth 0 of 13 — the search stopped early". A mate score at depth 0 is a finished position, not a shallow search: leave it out of the lowest-depth reduction and say what the line shows then.
+- [ ] **A51 The review panel is cut off at 1280x800** — check: `npm test && npm run build` · files: src/components/ReviewPanel.tsx, src/components/ReviewPanel.css, src/styles.css
+      At 1280x800 the review panel is about 308 px tall and the critical-moments list scrolls with only its first row visible (seen in docs/screenshots/review.png). Let the panel use the height the Review tab has, or make the critical list the scroll box with a visible first two or three rows.
 
 ## After v1
 
