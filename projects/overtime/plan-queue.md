@@ -191,41 +191,41 @@ inside the budget: under 120 draw calls and about 20k triangles a floor, 16.6 ms
       dark between the lamps reads. Test the pool's radius and its brightness at lit, flickering
       and dead, and that the floor gains no more than one draw call.
 
-- [~] **G2 Noise you can see** — check: `npm run build && NODE_OPTIONS="--disable-wasm-trap-handler --max-old-space-size=1400" npx vitest run --no-file-parallelism tests/noise-visible-g2.test.js tests/noise.test.js` · files: src/vfx/noiseRipple.js, src/player/NoiseField.js, src/core/Game.js, tests/noise-visible-g2.test.js · claimed: vfx-artist 2027-01-02T18:27Z · branch: item/g2
+- [x] **G2 Noise you can see** — check: `npm run build && NODE_OPTIONS="--disable-wasm-trap-handler --max-old-space-size=1400" npx vitest run --no-file-parallelism tests/noise-visible-g2.test.js tests/noise.test.js` · files: src/vfx/noiseRipple.js, src/player/NoiseField.js, src/core/Game.js, tests/noise-visible-g2.test.js · done: tests 29/29 (check), suite 96/96, build ok · commit: 40942b6
       the noise you make draws on the floor: a ring at the source whose radius is the radius that
       was emitted (the ripple that already exists), and, while he is in hearing, a faint red arc
       at his hearing edge — the mechanic learned by looking. Nothing is drawn while you are
       quiet, it obeys reduceMotion, and the ring is one draw call while it lives.
 
-- [ ] **G3 The Manager reads in the dark** — check: `npm run build && NODE_OPTIONS="--disable-wasm-trap-handler --max-old-space-size=1400" npx vitest run --no-file-parallelism tests/manager-dark-g3.test.js tests/manager-model.test.js` · files: src/entities/ManagerModel.js, src/entities/Manager.js, src/art/materials.js, tests/manager-dark-g3.test.js
+- [x] **G3 The Manager reads in the dark** — check: `npm run build && NODE_OPTIONS="--disable-wasm-trap-handler --max-old-space-size=1400" npx vitest run --no-file-parallelism tests/manager-dark-g3.test.js tests/manager-model.test.js` · files: src/entities/ManagerModel.js, src/entities/Manager.js, src/art/materials.js, tests/manager-dark-g3.test.js · done: tests 31/31 (check), suite 97/97, build ok · commit: dc52f88
       his silhouette reads before his face: a red rim on the edges of the coat and two eye
       glints, both driven by how close he is and brighter in the hunt state (S4). Measured
       emissive values at 0 and at 1, no new draw call (his own material), and no flicker under
       reduceMotion.
 
-- [ ] **G4 The frame goes loud with you** — check: `npm run build && NODE_OPTIONS="--disable-wasm-trap-handler --max-old-space-size=1400" npx vitest run --no-file-parallelism tests/loud-frame-g4.test.js tests/render.test.js` · files: src/render/post.js, src/config.js, src/core/Game.js, tests/loud-frame-g4.test.js
+- [x] **G4 The frame goes loud with you** — check: `npm run build && NODE_OPTIONS="--disable-wasm-trap-handler --max-old-space-size=1400" npx vitest run --no-file-parallelism tests/loud-frame-g4.test.js tests/render.test.js` · files: src/render/post.js, src/config.js, src/core/Game.js, tests/loud-frame-g4.test.js · done: tests 69/69 (check), suite 98/98, build ok · commit: 7ac8dde
       the film pass follows your own noise: grain and vignette rise with the noise field and
       settle back, and a noise ripple gives one frame's jolt. The amounts live in CONFIG and are
       measured at 0 and at the loudest noise; reduceMotion pins the frame at its base.
 
-- [ ] **G5 The night gets colder** — check: `npm run build && NODE_OPTIONS="--disable-wasm-trap-handler --max-old-space-size=1400" npx vitest run --no-file-parallelism tests/cold-night-g5.test.js tests/fog-config.test.js` · files: src/render/shaders.js, src/render/post.js, src/vfx/fog.js, src/config.js, tests/cold-night-g5.test.js
+- [x] **G5 The night gets colder** — check: `npm run build && NODE_OPTIONS="--disable-wasm-trap-handler --max-old-space-size=1400" npx vitest run --no-file-parallelism tests/cold-night-g5.test.js tests/fog-config.test.js` · files: src/render/shaders.js, src/render/post.js, src/vfx/fog.js, src/config.js, tests/cold-night-g5.test.js · done: tests 36/36 (check), suite 99/99, build ok · commit: 35a093c
       the colour grade steps through the night: sodium-warm at 8:14 pm to a cold blue-grey by
       9:00 am, with the fog thickening under it. Three clock points asserted (start, middle,
       end); the grade stays on in every preset, and the low preset keeps its one multiply.
 
-- [ ] **G6 One living thing in every room** — check: `npm run build && NODE_OPTIONS="--disable-wasm-trap-handler --max-old-space-size=1400" npx vitest run --no-file-parallelism tests/living-room-g6.test.js tests/vfx.test.js` · files: src/world/World.js, src/vfx/index.js, src/vfx/defaults.js, src/vfx/livingRoom.js, tests/living-room-g6.test.js
+- [x] **G6 One living thing in every room** — check: `npm run build && NODE_OPTIONS="--disable-wasm-trap-handler --max-old-space-size=1400" npx vitest run --no-file-parallelism tests/living-room-g6.test.js tests/vfx.test.js` · files: src/world/World.js, src/vfx/index.js, src/vfx/defaults.js, src/vfx/livingRoom.js, tests/living-room-g6.test.js · done: tests 46/46 (check), suite 100/100, build ok · commit: cd6a8cb
       the design book's own line: a single animated element per room — a blinking LED, a swinging
       lamp, a slowly closing door, a monitor's cursor, a ticking clock. A test names the one thing
       in each room of floors 1 to 5 and the night-2 layouts; no new geometry (the room's own
       meshes move), and off under reduceMotion.
 
-- [ ] **G7 The caught cut** — check: `npm run build && NODE_OPTIONS="--disable-wasm-trap-handler --max-old-space-size=1400" npx vitest run --no-file-parallelism tests/caught-cut-g7.test.js tests/endings.test.js` · files: src/systems/Endings.js, src/vfx/overlays.js, src/config.js, src/ui/strings.js, tests/caught-cut-g7.test.js
+- [x] **G7 The caught cut** — check: `npm run build && NODE_OPTIONS="--disable-wasm-trap-handler --max-old-space-size=1400" npx vitest run --no-file-parallelism tests/caught-cut-g7.test.js tests/endings.test.js` · files: src/systems/Endings.js, src/vfx/overlays.js, src/config.js, src/ui/strings.js, tests/caught-cut-g7.test.js · done: tests 37/37 (check), suite 101/101, build ok · commit: a73646d
       the horror beat when he catches you: the camera snaps to him, one flash frame of his face,
       the sound cut, then the caught screen — 0.4 s in all, the length and the frames in CONFIG.
       reduceMotion goes straight to the caught screen, and the caught lines are unchanged word
       for word.
 
-- [ ] **G8 The camera breathes** — check: `npm run build && NODE_OPTIONS="--disable-wasm-trap-handler --max-old-space-size=1400" npx vitest run --no-file-parallelism tests/camera-breath-g8.test.js tests/torch.test.js` · files: src/player/Player.js, src/core/Game.js, src/config.js, tests/camera-breath-g8.test.js
+- [x] **G8 The camera breathes** — check: `npm run build && NODE_OPTIONS="--disable-wasm-trap-handler --max-old-space-size=1400" npx vitest run --no-file-parallelism tests/camera-breath-g8.test.js tests/torch.test.js` · files: src/player/Player.js, src/core/Game.js, src/config.js, tests/camera-breath-g8.test.js · done: tests 34/34 (check), suite 102/102, build ok · commit: bf4bf8f
       a small FOV kick at a sprint, a walk bob, a shake on the lift stall (S5) and a tremble
       while he hunts (S4) — each a number in CONFIG, each measured, all off under reduceMotion.
 
