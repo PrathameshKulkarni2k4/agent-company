@@ -130,7 +130,7 @@ the lock. When two agents push at once the second does `git pull --rebase` and p
 
 - [x] **A29 A design system in one place** — check: `npm test && npm run build` · files: src/styles.css, docs/design.md · done: tests 409/409, build 325.78 kB; 72 tokens, light theme, contrast 0 failures in both themes, docs/design.md · commit: 4ce73a2
       Colour, spacing, radius and type-scale tokens as CSS variables in one block; light and dark from prefers-color-scheme; docs/design.md records the tokens and the rules they follow (WCAG 2.2 AA is the floor). The page must look the same or better at 375 px and 1280 px.
-- [ ] **A30 A first screen that tells you what to do** — check: `npm test && npm run build` · files: src/App.tsx, src/components/EmptyState.tsx, src/lib/sampleGames.ts, tests/sampleGames.test.ts, src/i18n/en.ts, src/styles.css
+- [~] **A30 A first screen that tells you what to do** — check: `npm test && npm run build` · files: src/App.tsx, src/components/EmptyState.tsx, src/lib/sampleGames.ts, tests/sampleGames.test.ts, src/i18n/en.ts, src/styles.css · claimed: chain 2027-01-02T18:17Z · branch: item/a30
       An empty state: "Paste a PGN, open a file, or start with a classic" — three built-in games as buttons (Opera Game 1858, Kasparov–Topalov 1999, Réti–Tartakower 1910), drag-and-drop a .pgn file anywhere on the page, and an Open file button.
 - [ ] **A31 One screen, three zones** — check: `npm test && npm run build` · files: src/App.tsx, src/styles.css, src/components/Tabs.tsx, src/i18n/en.ts
       The side panel stops being one long stack: the board, the moves and the review each get their own zone (tabs or a clear order); the PGN and FEN boxes collapse behind an Import button once a game is loaded; the board and the stepper stay visible without scrolling at 1280x800.
@@ -145,11 +145,14 @@ the lock. When two agents push at once the second does `git pull --rebase` and p
 - [ ] **A36 The finishing words** — check: `npm test && npm run build` · files: src/i18n/en.ts, index.html, README.md
       A microcopy pass over every string, the page title and description, a favicon, and a footer with the licence and the source link.
 
-- [ ] **A37 Depth 12 is too shallow for tactics** — check: `npm test && npm run build` · files: src/lib/engine.ts, src/lib/gameReview.ts, tests/gameReview.test.ts
+- [~] **A37 Depth 12 is too shallow for tactics** — check: `npm test && npm run build` · files: src/lib/engine.ts, src/lib/gameReview.ts, tests/gameReview.test.ts · claimed: chain 2027-01-02T18:17Z · branch: item/a37
       A24's lichess cross-check found two moves labelled wrong at the review's depth 12: Opera Game 15.Bxd7+ called a mistake (at depth 22 it is best, drop ~0) and Kasparov-Topalov 34.Qa1+ called a blunder (at depth 22 White is +3.66, best). Raise the review depth (or extend the search when the best move and the played move differ sharply) and re-measure against the same 11 lichess positions: the sign must agree on all of them, or say what still does not.
 
 - [x] **A38 Style the review card with the new tokens** — check: `npm test && npm run build` · files: src/components/ReviewPanel.css, src/components/ReviewPanel.tsx · done: tests 436/436, build 327.40 kB; review card bars, chips and eval line styled from the A29 tokens, 0 contrast failures · commit: 784b8d6
       A32 added .accBar, .accBarFill, .chips, .chip, .chipName, .chipCount, .critMeta and .critEval to the review panel but the CSS for them never landed, so the accuracy bars render at zero height and the chips fall back to plain text. Style them from the token block in src/styles.css (A29), in the same component CSS file.
+
+- [ ] **A39 Wire A27's alternatives search into the app** — check: `npm test && npm run build` · files: src/App.tsx, tests/app.test.ts
+      A27's alternatives search is inert: it only runs when reviewParsedGame is given an AlternativesEvaluator, and the production caller in App.tsx does not pass one. Add the fifth argument { evaluateAlternatives: (fen, multipv) => engine.analyseAlternativesForReview(fen, multipv).then((r) => r.lines) } and confirm on a game with a blunder that the label changes.
 
 ## After v1
 
