@@ -92,8 +92,12 @@ the lock. When two agents push at once the second does `git pull --rebase` and p
       curve, classify by win% drop: best ≤ 2, inaccuracy ≥ 10, mistake ≥ 20, blunder ≥ 30,
       moveAccuracy, reviewGame, winDrop), `tests/review.test.ts` (29 tests). Every number is
       from the mover's point of view. Commit c510dc3.
-- [ ] **A7 The review screen** — both accuracy scores, per-move badges, a critical-moments
-      list, click any move to jump to it.
+- [x] **A7 The review screen** — DONE: `src/lib/gameReview.ts` (toMoverPerspective,
+      buildMoveInputs, reviewParsedGame, criticalMoments), `src/lib/reviewLabels.ts`,
+      `src/components/ReviewPanel.tsx` (both accuracy % big, legend, critical-moments list that
+      jumps), MoveList badges, a Review game button that runs a second Engine over every
+      position at depth 12 and destroys it afterwards. 114 tests, build 305.88 kB
+      (97.83 kB gzip). Measured: 60-move game reviewed in 3.6 s, 10-move in 1.5 s.
 - [ ] **A8 Progress and cancel** — progress bar over the game; a 60-move review finishes under
       2 minutes on a mid laptop; cancel stops the engine at once.
 - [ ] **A9 Share link and export** — position kept in the URL hash so a link reopens the same
