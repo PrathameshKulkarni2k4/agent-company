@@ -93,6 +93,29 @@ the lock. When two agents push at once the second does `git pull --rebase` and p
 - [~] **A14 The eval bar at checkmate** — check: `npm test && npm run build` · files: src/lib/analysis.ts, tests/analysis.test.ts · claimed: chain 2027-01-02T17:25Z · branch: item/a14
       After A13 the review is right, but the live eval bar still shows 50% and "M0" on a checkmated position: scoreToWhiteShare() and formatEval() in src/lib/analysis.ts read mate 0 as a draw. Show a mate for the side that delivered it (100% / "M1" or "#") there too, and update tests/analysis.test.ts.
 
+## The review, made rigid (before anything else)
+
+- [ ] **A15 The review is deterministic** — check: `npm test && npm run build` · files: src/lib/engine.ts, src/lib/gameReview.ts, tests/gameReview.test.ts
+      Reviewing the same PGN twice must give the same labels, accuracies and evals: a fixed depth, one thread, a fixed hash, and no time-based limit anywhere in the review path. Pin it with a test, and diff two runs of the same game in the browser.
+- [ ] **A16 Best means the engine's move** — check: `npm test && npm run build` · files: src/lib/review.ts, src/lib/gameReview.ts, tests/review.test.ts
+      A move is labelled best only when it is the engine's own top choice for that position, not merely when the win% drop is 2 or less. Pass the engine's best move into the review input and use it; a move that keeps the win% but is not the engine's pick is good, not best.
+- [ ] **A17 Accuracy by the lichess formula** — check: `npm test && npm run build` · files: src/lib/review.ts, tests/review.test.ts
+      A side's accuracy is a plain mean of its moves today. Use the published lichess accuracy: per-move accuracy from the win% drop, and a side's accuracy as the harmonic mean weighted by the volatility of the positions. Put the formula and its source in the module header, with a test on a known game.
+- [ ] **A18 Forced moves and dead positions** — check: `npm test && npm run build` · files: src/lib/review.ts, tests/review.test.ts
+      A move that is the only legal move, or the only move that does not lose at once, is best whatever the win% says. A move played in an already-decided position (win% under 5 or over 95) is never called a blunder. Test both.
+- [ ] **A19 A fixed corpus of known positions** — check: `npm test && npm run build` · files: tests/review-corpus.test.ts, tests/fixtures/
+      A table of hand-checked cases — mate in 1, a back-rank blunder, stalemate, promotion, en passant, castling, threefold repetition, a game that starts from a [FEN] header — each reviewed with the real engine and asserted, so a later change that breaks one is caught.
+- [ ] **A20 The review says how deep it looked** — check: `npm test && npm run build` · files: src/lib/gameReview.ts, src/components/ReviewPanel.tsx, src/App.tsx, src/i18n/en.ts
+      Record the search depth and the engine name in the review result and show it ("Stockfish 19 · depth 12"); a review that ran at a lower depth says so instead of looking final.
+- [ ] **A21 The review survives an engine failure** — check: `npm test && npm run build` · files: src/lib/gameReview.ts, src/App.tsx, tests/gameReview.test.ts
+      If the engine crashes, times out or returns a garbage line mid-review, the run shows an honest error and never presents a partial review as complete. Retry the position once, then fail the run.
+- [ ] **A22 A review QA harness in the repo** — check: `npm test && npm run build` · files: scripts/review-qa.mjs, .github/workflows/ci.yml
+      A script that serves the built site, runs a set of real games through the review in headless Chromium and asserts the invariants: one label per move, accuracies 0-100, no NaN, critical moments only mistake or blunder, the same game twice gives the same numbers, a mating move is never a blunder. Run it in CI on every push.
+- [ ] **A23 PGN edge cases** — check: `npm test && npm run build` · files: src/lib/pgn.ts, tests/pgn.test.ts
+      PGNs with comments, variations, NAGs, a [FEN] header (a game from a position), a game with no moves, and a 200-move game: parse and review without error; a bad one still shows the plain message.
+- [ ] **A24 Cross-check three games against lichess** — check: `npm test && npm run build` · files: scripts/lichess-check.mjs, docs/review-method.md
+      Compare our review numbers for three public games against lichess's own analysis of the same games (its API is free), record the differences in docs/review-method.md, and fix what is plainly wrong. If the sandbox cannot reach lichess.org, say so and stop — do not fake a comparison.
+
 ## After v1
 
 Playing against the engine · accounts and saved games (Supabase) · puzzles from lichess's CC0
