@@ -184,14 +184,14 @@ Eight items, one read each. Every one is measured with a number or a named prope
 has no WebGL, so a frame is never claimed), every one obeys reduceMotion, and every one stays
 inside the budget: under 120 draw calls and about 20k triangles a floor, 16.6 ms a frame.
 
-- [ ] **G1 A pool of light under every lamp** — check: `npm run build && NODE_OPTIONS="--disable-wasm-trap-handler --max-old-space-size=1400" npx vitest run --no-file-parallelism tests/pool-light-g1.test.js tests/lighting-q11.test.js` · files: src/world/World.js, src/systems/Lighting.js, src/vfx/lightShaft.js, tests/pool-light-g1.test.js
+- [x] **G1 A pool of light under every lamp** — check: `npm run build && NODE_OPTIONS="--disable-wasm-trap-handler --max-old-space-size=1400" npx vitest run --no-file-parallelism tests/pool-light-g1.test.js tests/lighting-q11.test.js` · files: src/world/World.js, src/systems/Lighting.js, src/vfx/lightShaft.js, tests/pool-light-g1.test.js · done: tests 48/48 (check), suite 95/95, build ok · commit: 954bb41
       every ceiling lamp throws a pool of light on the floor and a soft wash up the walls, one
       instanced mesh for the whole floor (one draw call), sized from the lamp's own height and
       cone. A dead panel's pool is dark and a lit one's follows the lamp's own intensity, so the
       dark between the lamps reads. Test the pool's radius and its brightness at lit, flickering
       and dead, and that the floor gains no more than one draw call.
 
-- [ ] **G2 Noise you can see** — check: `npm run build && NODE_OPTIONS="--disable-wasm-trap-handler --max-old-space-size=1400" npx vitest run --no-file-parallelism tests/noise-visible-g2.test.js tests/noise.test.js` · files: src/vfx/noiseRipple.js, src/player/NoiseField.js, src/core/Game.js, tests/noise-visible-g2.test.js
+- [~] **G2 Noise you can see** — check: `npm run build && NODE_OPTIONS="--disable-wasm-trap-handler --max-old-space-size=1400" npx vitest run --no-file-parallelism tests/noise-visible-g2.test.js tests/noise.test.js` · files: src/vfx/noiseRipple.js, src/player/NoiseField.js, src/core/Game.js, tests/noise-visible-g2.test.js · claimed: vfx-artist 2027-01-02T18:27Z · branch: item/g2
       the noise you make draws on the floor: a ring at the source whose radius is the radius that
       was emitted (the ripple that already exists), and, while he is in hearing, a faint red arc
       at his hearing edge — the mechanic learned by looking. Nothing is drawn while you are
