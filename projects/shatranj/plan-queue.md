@@ -126,6 +126,25 @@ the lock. When two agents push at once the second does `git pull --rebase` and p
 - [~] **A28 The exported PGN of a Black-to-move game is numbered and signed wrong** — check: `npm test && npm run build` · files: src/lib/pgnExport.ts, tests/pgnExport.test.ts, src/App.tsx, src/components/MoveList.tsx · claimed: chain 2027-01-02T18:00Z · branch: item/a28
       A25 fixed the review, but pgnExport.ts still reads the mover from ply parity: a [FEN] game with Black to move exports as "1. Rxb4 Rd8#" instead of "1… Rxb4 2. Rd8#", resultFromMoves returns 0-1 when White mates, and the mating move's comment is [%eval #-1] instead of [%eval #1]. Also App.tsx does not pass startSide to MoveList, so an unreviewed Black-to-move game shows "1." until the review lands.
 
+## The look and the feel (UI/UX, after the review is rigid)
+
+- [~] **A29 A design system in one place** — check: `npm test && npm run build` · files: src/styles.css, docs/design.md · claimed: chain 2027-01-02T18:01Z · branch: item/a29
+      Colour, spacing, radius and type-scale tokens as CSS variables in one block; light and dark from prefers-color-scheme; docs/design.md records the tokens and the rules they follow (WCAG 2.2 AA is the floor). The page must look the same or better at 375 px and 1280 px.
+- [ ] **A30 A first screen that tells you what to do** — check: `npm test && npm run build` · files: src/App.tsx, src/components/EmptyState.tsx, src/lib/sampleGames.ts, tests/sampleGames.test.ts, src/i18n/en.ts, src/styles.css
+      An empty state: "Paste a PGN, open a file, or start with a classic" — three built-in games as buttons (Opera Game 1858, Kasparov–Topalov 1999, Réti–Tartakower 1910), drag-and-drop a .pgn file anywhere on the page, and an Open file button.
+- [ ] **A31 One screen, three zones** — check: `npm test && npm run build` · files: src/App.tsx, src/styles.css, src/components/Tabs.tsx, src/i18n/en.ts
+      The side panel stops being one long stack: the board, the moves and the review each get their own zone (tabs or a clear order); the PGN and FEN boxes collapse behind an Import button once a game is loaded; the board and the stepper stay visible without scrolling at 1280x800.
+- [ ] **A32 A review card that reads like a report** — check: `npm test && npm run build` · files: src/components/ReviewPanel.tsx, src/i18n/en.ts
+      Both accuracies as big numbers with a small bar, chips for the label counts (best 22, good 7, inaccuracy 2, mistake 1, blunder 1), the critical moments with the eval and the move, and the depth line.
+- [ ] **A33 The eval bar and the engine, made legible** — check: `npm test && npm run build` · files: src/components/EvalBar.tsx, src/components/EngineStatus.tsx, src/i18n/en.ts
+      A wider bar with the number beside it (M3 for mate), the engine line cut to one honest sentence, and "analysing…" as a quiet indicator instead of text noise.
+- [ ] **A34 A move list that is easy to read** — check: `npm test && npm run build` · files: src/components/MoveList.tsx, src/styles.css
+      One row per move pair (1. e4 e5), a coloured dot or symbol per label, the current move highlighted and scrolled into view, click and keyboard both work.
+- [ ] **A35 Mobile: the board first** — check: `npm test && npm run build` · files: src/App.tsx, src/styles.css
+      Under 720 px the board fills the width with the stepper under it, the panel below, and a sticky Review game button; no horizontal scroll.
+- [ ] **A36 The finishing words** — check: `npm test && npm run build` · files: src/i18n/en.ts, index.html, README.md
+      A microcopy pass over every string, the page title and description, a favicon, and a footer with the licence and the source link.
+
 ## After v1
 
 Playing against the engine · accounts and saved games (Supabase) · puzzles from lichess's CC0
