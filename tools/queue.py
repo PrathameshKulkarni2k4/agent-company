@@ -15,6 +15,8 @@ Run:  python3 tools/queue.py projects/shatranj/plan-queue.md                 the
 The item format and the rules are in docs/plan-queue.md.
 """
 import argparse
+import hashlib
+import json
 import os
 import re
 import subprocess
@@ -305,8 +307,27 @@ class Queue:
             if "bad" in item:
                 continue
             self.lines[item["line"]] = self.headline(item)
+        text = "\n".join(self.lines) + "\n"
         with open(self.path, "w", encoding="utf-8") as handle:
-            handle.write("\n".join(self.lines) + "\n")
+            handle.write(text)
+        self.restamp(text)
+
+    def restamp(self, text):
+        """A mirror has queue-sync.json beside it: keep its hash current when this tool edits the file.
+        A hand edit still fails tools/sync_queue.py --check."""
+        stamp_path = os.path.join(os.path.dirname(os.path.abspath(self.path)), "queue-sync.json")
+        if not os.path.isfile(stamp_path):
+            return
+        try:
+            with open(stamp_path, encoding="utf-8") as handle:
+                stamp = json.load(handle)
+        except (OSError, ValueError):
+            return
+        stamp["sha256"] = hashlib.sha256(text.encode("utf-8")).hexdigest()
+        stamp["edited"] = stamp_now()
+        with open(stamp_path, "w", encoding="utf-8") as handle:
+            json.dump(stamp, handle, indent=2)
+            handle.write("\n")
 
 
 def state_line(queue):

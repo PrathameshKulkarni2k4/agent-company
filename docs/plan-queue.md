@@ -178,7 +178,9 @@ The driving copy and the mirror are two files, so they can drift. `tools/sync_qu
 <name> --from <path to the driving docs/plan-queue.md>` copies the driving file into
 `projects/<name>/plan-queue.md` and writes `projects/<name>/queue-sync.json`: the source, the commit
 it came from and the sha256 of the text. CI runs `sync_queue.py --check` and fails when a mirror was
-edited after its sync. Never edit the mirror by hand — run the sync.
+edited after its sync. `queue.py` updates the stamp itself when it moves a mirror (a claim, a
+tick), so the loop does not turn CI red; a hand edit still does. Never edit the mirror by hand — run
+the sync.
 
 ## The queue, checked
 
