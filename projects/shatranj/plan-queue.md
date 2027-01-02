@@ -168,9 +168,9 @@ the lock. When two agents push at once the second does `git pull --rebase` and p
 
 ## Repo hygiene and the next features (from the external review, 3 January)
 
-- [~] **A44 A GitHub Release from the v1.0.0 tag, and the repo topics** — check: `gh release view v1.0.0 --repo PrathameshKulkarni2k4/shatranj && gh api repos/PrathameshKulkarni2k4/shatranj/topics` · files: CHANGELOG.md · claimed: chain 2027-01-02T19:06Z · branch: item/a44
+- [x] **A44 A GitHub Release from the v1.0.0 tag, and the repo topics** — check: `gh release view v1.0.0 --repo PrathameshKulkarni2k4/shatranj && gh api repos/PrathameshKulkarni2k4/shatranj/topics` · files: CHANGELOG.md · done: release v1.0.0 published, 8 topics set, homepage set (topics + homepage done in the browser: the GitHub App cannot write repo settings) · commit: 27f023b
       v1.0.0 is tagged but there is no Release, so the sidebar counter is empty: create the Release from the tag with the CHANGELOG's v1 lines as the notes. Add the topics chess, stockfish, webassembly, react, typescript, pgn, chessground, chess-analysis.
-- [~] **A45 CONTRIBUTING.md and issue templates** — check: `npm test && npm run build` · files: CONTRIBUTING.md, .github/ISSUE_TEMPLATE/ · claimed: chain 2027-01-02T19:06Z · branch: item/a45
+- [x] **A45 CONTRIBUTING.md and issue templates** — check: `npm test && npm run build` · files: CONTRIBUTING.md, .github/ISSUE_TEMPLATE/ · done: tests 513/513, build 342.08 kB; CONTRIBUTING.md + bug_report / feature_request templates · commit: 84b54d6
       A short CONTRIBUTING (how to run, test and build; the GPL-3.0-or-later licence; what a good PR looks like) and two templates under .github/ISSUE_TEMPLATE/: bug report and feature request.
 - [~] **A46 Screenshots in the README and a social preview** — check: `npm test && npm run build` · files: README.md, docs/screenshots/ · claimed: chain 2027-01-02T19:06Z · branch: item/a46
       A real screenshot at the top of the README: the board with the eval bar, the best-move arrow and the Review tab's badges. Plus a 1280x640 social preview image under docs/screenshots/social.png — upload it in the repo settings by hand, the API cannot.
